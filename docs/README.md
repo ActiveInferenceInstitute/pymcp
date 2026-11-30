@@ -86,7 +86,10 @@ src/
     utils.py               # PyMDPInterface — the core integration layer
     server/app.py          # FastAPI HTTP server (uvicorn)
     server/fastmcp.py      # Bundled FastMCP implementation
-    client.py, client/     # Network (MCPClient) and direct (DirectMCPClient) clients
+    client/                # Public client package
+      __init__.py          # Client exports
+      core.py              # Network client (MCPClient)
+      direct.py            # In-process client (DirectMCPClient)
     environments/          # Grid-world and custom environment helpers
     visualization/         # Model / free-energy / belief-dynamics visualization
 tests/                     # Test suite (run with pytest)
