@@ -37,7 +37,7 @@ SPEC = importlib.util.spec_from_file_location(
 gnn_conformance = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(gnn_conformance)
 
-REVISION = "8db7dab691a9707854f7aa9622b3e2c269383332"
+REVISION = "e2bba8ae2bb5c656558a59cfa5927229f3f4e436"
 
 
 class TestTypecheckVerdict(unittest.TestCase):
@@ -125,7 +125,7 @@ class TestBootstrapRevision(unittest.TestCase):
         self.assertEqual(gnn_conformance.pinned_revision(root), REVISION)
 
     def test_pin_without_a_revision_is_rejected(self):
-        for payload in ({}, {"tag": "v5.3.0"}, {"revision": ""}, {"revision": 5}):
+        for payload in ({}, {"tag": "v5.4.0"}, {"revision": ""}, {"revision": 5}):
             with self.subTest(payload=payload):
                 root = self._pin(payload)
                 with self.assertRaises(SystemExit) as raised:

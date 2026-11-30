@@ -66,8 +66,8 @@ own `.gnn-venv/` (gitignored) for the parser.
 
 `./run.sh gnn` runs `scripts/gnn_conformance.py`. The canonical pin file
 `.github/gnn-pin.json` — schema `gnn-importer-pin/v1`, repository
-`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v5.3.0`,
-revision `8db7dab691a9707854f7aa9622b3e2c269383332` (recorded 2026-11-29) —
+`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v5.4.0`,
+revision `e2bba8ae2bb5c656558a59cfa5927229f3f4e436` (recorded 2026-11-30) —
 supplies the commit the script installs into `.gnn-venv/`. That single key is
 the environment bootstrap: every other question about the pin belongs to the
 shared reader, which cannot run until the pinned revision exists.

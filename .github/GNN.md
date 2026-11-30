@@ -6,8 +6,8 @@
 
 It reads `.github/gnn-pin.json`, the canonical pin file (schema
 `gnn-importer-pin/v1`), which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.3.0`
-(`8db7dab691a9707854f7aa9622b3e2c269383332`, recorded 2026-11-29). The script
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.0`
+(`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`, recorded 2026-11-30). The script
 materializes that exact revision into an isolated `.gnn-venv/`, reused only when
 the installed parser's recorded git commit (`direct_url.json` →
 `vcs_info.commit_id`) equals the pin revision, so a same-version pin change
@@ -34,7 +34,7 @@ There is no second pin reader in this checkout, and no copy of
 The pin was `v5.0.3` at `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1` until
 2026-11-12; that revision predates `src/gnn/importers.py` (added in `e6a9d3917`,
 first released in `v5.1.0`), which is why adoption was blocked rather than
-skipped. The pin now names `v5.3.0`, so the reader and the parser come from the
+skipped. The pin now names `v5.4.0`, so the reader and the parser come from the
 same revision.
 
 ## The type check
