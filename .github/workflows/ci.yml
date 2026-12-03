@@ -53,11 +53,10 @@ jobs:
       - name: Full test suite
         run: ./run.sh test-full
 
-  # Pin: .github/gnn-pin.json (schema gnn-importer-pin/v1, v5.4.0,
-  # e2bba8ae2bb5c656558a59cfa5927229f3f4e436). What the job parses:
-  # .github/GNN.md. `./run.sh gnn` runs the shared `gnn.importers` reader inside
-  # the materialized pinned environment, then type-checks the specs it
-  # discovers; no pin shape is read in this repository.
+  # Pin: .github/gnn-pin.json (schema gnn-importer-pin/v1, v5.4.1,
+  # 1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91). What the job parses:
+  # .github/GNN.md. `./run.sh gnn` uses the published bootstrap to verify the
+  # pinned parser before running the shared reader and type checker.
   gnn-conformance:
     name: gnn conformance (pinned)
     runs-on: ubuntu-latest
