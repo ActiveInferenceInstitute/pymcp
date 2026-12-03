@@ -56,14 +56,14 @@ READER_OPTIONS = {
     "pointer_workflow": WORKFLOW,
     "pointer_job": JOB_KEY,
 }
-RELEASE_TAG = "v5.4.1"
-RELEASE_REVISION = "1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91"
+RELEASE_TAG = "v6.0.0"
+RELEASE_REVISION = "574a43ed25670d52e1e6c0a8418ab25cb2f47041"
 RELEASE_ASSETS = (
     "https://raw.githubusercontent.com/ActiveInferenceInstitute/"
-    "Generalized_Notation_Notation/2d8e29898f45cfbea367eb347f7f4a059b439b19"
+    "Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28"
 )
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
-MANIFEST_SHA256 = "6b6063e2e97df281ea19c7027921f1cead905ce18bd5ba6fc8ef32e3c8276a0f"
+MANIFEST_SHA256 = "2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03"
 
 
 def log(message: str) -> None:

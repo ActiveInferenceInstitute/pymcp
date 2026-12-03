@@ -6,8 +6,8 @@
 
 It reads `.github/gnn-pin.json`, the canonical pin file (schema
 `gnn-importer-pin/v1`), which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.1`
-(`1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`, recorded 2026-12-02). The script
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
+(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`, recorded 2026-12-03). The script
 materializes that exact revision into an isolated `.gnn-venv/`, reused only when
 the installed parser's recorded git commit (`direct_url.json` →
 `vcs_info.commit_id`) equals the pin revision, so a same-version pin change
@@ -20,7 +20,7 @@ This member has **adopted** the
 The standalone producer bootstrap authenticates the installed parser, its
 Git origin and source inventory before it imports GNN. The same guarded
 process validates the pin, pointer and model syntax. The bootstrap and source
-manifest come from the [v5.4.1 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.4.1)
+manifest come from the [v6.0.0 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v6.0.0)
 and must match the reviewed SHA-256 digests in the conformance script.
 
 The pin was `v5.0.3` at `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1` until
