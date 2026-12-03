@@ -66,8 +66,8 @@ own `.gnn-venv/` (gitignored) for the parser.
 
 `./run.sh gnn` runs `scripts/gnn_conformance.py`. The canonical pin file
 `.github/gnn-pin.json` — schema `gnn-importer-pin/v1`, repository
-`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v5.4.1`,
-revision `1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91` (recorded 2026-12-02) —
+`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v6.0.0`,
+revision `574a43ed25670d52e1e6c0a8418ab25cb2f47041` (recorded 2026-12-03) —
 supplies the commit the script installs into `.gnn-venv/`. That single key is
 the environment bootstrap: every other question about the pin belongs to the
 shared reader, which cannot run until the pinned revision exists.
@@ -102,7 +102,7 @@ specification to check. Regression tests for those cases live in
 The first run installs the pinned revision over the network. For offline
 checks with a prepared `.gnn-venv/`, set `PYMCP_GNN_BOOTSTRAP` to the
 released `gnn_bootstrap.py` file and `PYMCP_GNN_MANIFEST` to the released
-`v5.4.1-source-manifest.json` file. Both files are checked on every run.
+`v6.0.0-source-manifest.json` file. Both files are checked on every run.
 
 ## Refreshing the generated facts
 
