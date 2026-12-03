@@ -66,8 +66,8 @@ own `.gnn-venv/` (gitignored) for the parser.
 
 `./run.sh gnn` runs `scripts/gnn_conformance.py`. The canonical pin file
 `.github/gnn-pin.json` — schema `gnn-importer-pin/v1`, repository
-`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v5.4.0`,
-revision `e2bba8ae2bb5c656558a59cfa5927229f3f4e436` (recorded 2026-11-30) —
+`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v5.4.1`,
+revision `1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91` (recorded 2026-12-02) —
 supplies the commit the script installs into `.gnn-venv/`. That single key is
 the environment bootstrap: every other question about the pin belongs to the
 shared reader, which cannot run until the pinned revision exists.
@@ -76,24 +76,20 @@ Reuse of `.gnn-venv/` is bound to the **revision**, not just the version: the
 installed parser's `direct_url.json` commit must equal the pin revision, so a
 same-version pin change reinstalls instead of silently testing older code.
 
-Inside that environment the arm runs the reader the pin names:
+The producer's standalone bootstrap verifies the installed package's Git
+origin and complete source inventory before it imports GNN. Both released
+files must match the digests in the conformance script. The process then
+runs the shared reader and type checker under that source verification
+scope.
 
-```bash
-python -m gnn.importers check --repo . --require-pointer \
-    --workflow .github/workflows/ci.yml --job gnn-conformance
-```
-
-It owns pin discovery and shape, the pin's declared repository/tag/revision, the
-[`.github/GNN.md`](../../.github/GNN.md) pointer, and the syntax validation of every
-`*.gnn.md` specification with the pinned parser. This is the
+The reader owns pin discovery and shape, the repository, tag and revision
+checks, the [`.github/GNN.md`](../../.github/GNN.md) pointer and syntax
+validation of the declared specifications. The
 [GNN–FEP shared-reader contract](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/workflows/gnn-fep.md)
-member row: the call is made from the already-materialized pinned environment,
-and no copy of the reader exists in this checkout. The pin was `v5.0.3`
-(`8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`) until 2026-11-12; that revision
-predates `src/gnn/importers.py`, so adoption was blocked until the pin moved.
+describes the shared interface.
 
 The reader validates syntax, not model semantics, so the arm then type-checks
-the specifications the reader discovers (`gnn.importers.discover_specs`) with
+the specifications named in the reader report with
 the pinned `GNNTypeChecker` — currently `models/gridworld_3x3.gnn.md`. The type
 check accepts one value, the boolean `True`. Equality tests are unsound here —
 `not 2` is `False` and `False == 0` — so the verdict is an identity check, and
@@ -103,8 +99,10 @@ same `2` sentinel, so the arm refuses to verify a checkout with no
 specification to check. Regression tests for those cases live in
 `tests/test_gnn_conformance.py`.
 
-The arm needs network access the first time it installs the pinned revision;
-after that a revision-matching `.gnn-venv/` is reused and the check is local.
+The first run installs the pinned revision over the network. For offline
+checks with a prepared `.gnn-venv/`, set `PYMCP_GNN_BOOTSTRAP` to the
+released `gnn_bootstrap.py` file and `PYMCP_GNN_MANIFEST` to the released
+`v5.4.1-source-manifest.json` file. Both files are checked on every run.
 
 ## Refreshing the generated facts
 

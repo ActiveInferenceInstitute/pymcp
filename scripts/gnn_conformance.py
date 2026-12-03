@@ -16,21 +16,13 @@ What it does, in order:
    environment, so `uv run --frozen` cannot prune it) and reuse it only when the
    installed distribution's recorded git commit equals the revision from step 1,
    so a same-version pin change cannot silently reuse older code.
-3. Run the shared reader from that environment:
-
-       python -m gnn.importers check --repo . --require-pointer \\
-           --workflow .github/workflows/ci.yml --job gnn-conformance
-
-   It owns pin discovery and shape, pin and pointer validation, and the syntax
-   validation of every `*.gnn.md` specification with the pinned parser.
-4. Type-check the specifications the reader discovers, with the pinned
-   `GNNTypeChecker`: conformance for this member includes the semantic verdict
-   the reader does not produce. The type check accepts one value, the boolean
-   `True`. `GNNTypeChecker` returns `True` for a clean model and `2` for its
-   warning sentinel, so equality tests are unsound here — `not 2` is `False`
-   and `False == 0` — and the verdict is an identity check. A corpus with no
-   specifications is refused rather than skipped, because `validate_gnn_files`
-   reports "nothing to check" as that same `2` sentinel.
+3. Verify the published standalone bootstrap and full source manifest against
+   the reviewed GNN release digests. Run the shared reader and the model type
+   checker inside one guarded installed-parser process. The reader owns the
+   pin, pointer and syntax checks, including the pinned package's Git origin
+   and inventory.
+4. Type-check the same specifications. The verdict accepts only the boolean
+   `True` and requires at least one specification.
 
 Exit status: 0 when the reader and the type check both agree; 1 otherwise, with
 the reason on stderr and a JSON verdict on stdout.
@@ -38,6 +30,7 @@ the reason on stderr and a JSON verdict on stdout.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -45,6 +38,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from types import ModuleType
+from urllib.request import urlopen
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PIN_PATH = Path(".github/gnn-pin.json")
@@ -56,19 +51,19 @@ PARSER_DEPS = ("defusedxml", "psutil", "pyyaml")
 WORKFLOW = ".github/workflows/ci.yml"
 JOB_KEY = "gnn-conformance"
 
-#: The shared reader, called against this checkout.
-READER_ARGS = (
-    "-m",
-    "gnn.importers",
-    "check",
-    "--repo",
-    ".",
-    "--require-pointer",
-    "--workflow",
-    WORKFLOW,
-    "--job",
-    JOB_KEY,
+READER_OPTIONS = {
+    "require_pointer": True,
+    "pointer_workflow": WORKFLOW,
+    "pointer_job": JOB_KEY,
+}
+RELEASE_TAG = "v5.4.1"
+RELEASE_REVISION = "1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91"
+RELEASE_ASSETS = (
+    "https://raw.githubusercontent.com/ActiveInferenceInstitute/"
+    "Generalized_Notation_Notation/2d8e29898f45cfbea367eb347f7f4a059b439b19"
 )
+BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
+MANIFEST_SHA256 = "6b6063e2e97df281ea19c7027921f1cead905ce18bd5ba6fc8ef32e3c8276a0f"
 
 
 def log(message: str) -> None:
@@ -154,7 +149,7 @@ print(
 def installed_record(python: Path) -> dict | None:
     """The installed parser's `{version, commit}`, or `None` if absent."""
     probe = subprocess.run(
-        [str(python), "-c", PARSER_PROBE],
+        [str(python), "-I", "-c", PARSER_PROBE],
         capture_output=True,
         text=True,
         check=False,
@@ -249,18 +244,28 @@ def ensure_parser(repo_root: Path, revision: str) -> Path:
     return python
 
 
-def check_reader(python: Path) -> None:
-    """Run the shared reader in the pinned environment, in place."""
-    completed = subprocess.run(
-        [str(python), *READER_ARGS],
-        cwd=REPO_ROOT,
-        check=False,
-    )
-    if completed.returncode != 0:
-        raise ConformanceError(
-            f"the shared reader rejected this checkout (exit {completed.returncode})"
-        )
+def release_asset(directory: Path, name: str, override: str) -> Path:
+    """Use the published asset or an operator-supplied file with the same bytes."""
+    if supplied := os.environ.get(override):
+        return Path(supplied).resolve()
 
+    path = directory / name
+    try:
+        with urlopen(f"{RELEASE_ASSETS}/{name}", timeout=30) as response:
+            path.write_bytes(response.read(1024 * 1024))
+    except OSError as exc:
+        raise ConformanceError(f"cannot obtain the released {name}: {exc}") from exc
+    return path
+
+
+def checked_bytes(path: Path, expected: str) -> bytes:
+    try:
+        payload = path.read_bytes()
+    except OSError as exc:
+        raise ConformanceError(f"cannot read {path}: {exc}") from exc
+    if hashlib.sha256(payload).hexdigest() != expected:
+        raise ConformanceError(f"{path.name} SHA-256 does not match the reviewed release")
+    return payload
 
 def typecheck_verdict(result: object) -> None:
     """Raise unless the checker returned its documented clean success.
@@ -296,76 +301,93 @@ def require_specs(specs: list[Path]) -> None:
     )
 
 
-def typecheck_specs(repo_root: Path) -> dict:
-    """Type-check the specifications the shared reader discovers.
+def qualify(repo_root: Path, bootstrap_path: Path, manifest_path: Path) -> dict:
+    """Guard the shared reader and type checker with the exact installed source."""
+    bootstrap_bytes = checked_bytes(bootstrap_path, BOOTSTRAP_SHA256)
+    manifest_bytes = checked_bytes(manifest_path, MANIFEST_SHA256)
+    bootstrap = ModuleType("_pymcp_gnn_bootstrap")
+    bootstrap.__file__ = str(bootstrap_path)
+    sys.modules[bootstrap.__name__] = bootstrap
+    exec(compile(bootstrap_bytes, str(bootstrap_path), "exec"), bootstrap.__dict__)
+    try:
+        pin = bootstrap.read_pin(repo_root / PIN_PATH)
+        with bootstrap.qualified_source(
+            pin, manifest=manifest_bytes, manifest_sha256=MANIFEST_SHA256
+        ) as custody:
+            report = bootstrap.check_importer(
+                repo_root,
+                pin_path=PIN_PATH,
+                expected_tag=RELEASE_TAG,
+                expected_commit=RELEASE_REVISION,
+                **READER_OPTIONS,
+            )
+            if not report["ok"]:
+                for finding in report["findings"]:
+                    log(finding["message"])
+                raise ConformanceError("the shared reader rejected this checkout")
 
-    Runs inside the pinned parser environment, so `discover_specs` and the
-    type checker come from the pinned revision and the file set is the reader's,
-    not a second glob. An empty corpus is refused: a verified verdict means at
-    least one specification passed the identity check on the boolean `True`.
-    """
-    from gnn import __version__
-    from gnn.importers import discover_specs
-    from gnn.type_checker import GNNTypeChecker
+            from gnn import __version__
+            from gnn.type_checker import GNNTypeChecker
 
-    specs = discover_specs(repo_root)
-    require_specs(specs)
-    with tempfile.TemporaryDirectory(prefix="gnn-conformance-") as output_dir:
-        model_dir = Path(output_dir) / "models"
-        model_dir.mkdir()
-        for index, spec in enumerate(specs):
-            shutil.copy2(spec, model_dir / f"{index:03d}_{spec.name}")
-        typecheck_verdict(
-            GNNTypeChecker().validate_gnn_files(model_dir, Path(output_dir))
-        )
-
-    return {
-        "gnn-version": __version__,
-        "models": len(specs),
-        "files": [str(spec.relative_to(repo_root)) for spec in specs],
-    }
+            files = report["specs"]["files"]
+            specs = [repo_root / filename for filename in files]
+            require_specs(specs)
+            with tempfile.TemporaryDirectory(prefix="gnn-conformance-") as output:
+                output_dir = Path(output)
+                model_dir = output_dir / "models"
+                model_dir.mkdir()
+                for index, spec in enumerate(specs):
+                    shutil.copy2(spec, model_dir / f"{index:03d}_{spec.name}")
+                typecheck_verdict(
+                    GNNTypeChecker().validate_gnn_files(
+                        model_dir, output_dir, file_workers=1
+                    )
+                )
+        if not custody["imports_verified"]:
+            raise ConformanceError("the loaded GNN source did not pass verification")
+        log(f"qualified {custody['file_count']} GNN release files before parser execution")
+        return {
+            "gnn-version": __version__,
+            "models": len(specs),
+            "files": files,
+            "pin-revision": pin.commit,
+            "result": "verified",
+        }
+    except (bootstrap.SourceQualificationError, bootstrap.PinError) as exc:
+        raise ConformanceError(f"the pinned GNN source was rejected: {exc}") from exc
+    finally:
+        del sys.modules[bootstrap.__name__]
 
 
 def main(argv: list[str]) -> int:
-    repo_root = REPO_ROOT
-    os.chdir(repo_root)
-
-    if "--typecheck" in argv:
-        # Second phase: this interpreter is the isolated parser environment.
-        report_path = Path(argv[argv.index("--typecheck") + 1])
-        report_path.write_text(
-            json.dumps(typecheck_specs(repo_root), sort_keys=True),
-            encoding="utf-8",
-        )
+    if argv[:1] == ["--verify-installed"]:
+        report = qualify(REPO_ROOT, Path(argv[1]), Path(argv[2]))
+        print(json.dumps(report, sort_keys=True))
         return 0
 
-    revision = pinned_revision(repo_root)
-    python = ensure_parser(repo_root, revision)
-    check_reader(python)
-
-    with tempfile.TemporaryDirectory(prefix="gnn-conformance-report-") as report_dir:
-        report_path = Path(report_dir) / "typecheck.json"
-        phase = [
-            str(python),
-            str(Path(__file__).resolve()),
-            "--typecheck",
-            str(report_path),
-        ]
-        completed = subprocess.run(
-            phase,
-            text=True,
-            capture_output=True,
-            cwd=repo_root,
-            check=False,
+    revision = pinned_revision(REPO_ROOT)
+    if revision != RELEASE_REVISION:
+        raise ConformanceError(f"the reviewed {RELEASE_TAG} release requires {RELEASE_REVISION}")
+    python = ensure_parser(REPO_ROOT, revision)
+    with tempfile.TemporaryDirectory(prefix="pymcp-gnn-release-") as temporary:
+        directory = Path(temporary)
+        bootstrap = release_asset(directory, "gnn_bootstrap.py", "PYMCP_GNN_BOOTSTRAP")
+        manifest = release_asset(
+            directory, f"{RELEASE_TAG}-source-manifest.json", "PYMCP_GNN_MANIFEST"
         )
-        sys.stderr.write(completed.stderr)
-        if completed.returncode != 0:
-            return completed.returncode
-        verdict = json.loads(report_path.read_text(encoding="utf-8"))
-
-    report = {**verdict, "pin-revision": revision, "result": "verified"}
-    print(json.dumps(report, sort_keys=True))
-    return 0
+        return subprocess.run(
+            [
+                str(python),
+                "-I",
+                "-B",
+                str(Path(__file__).resolve()),
+                "--verify-installed",
+                str(bootstrap),
+                str(manifest),
+            ],
+            cwd=REPO_ROOT,
+            check=False,
+        ).returncode
 
 
 if __name__ == "__main__":
