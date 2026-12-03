@@ -70,8 +70,8 @@ One entry point, no remembered command lines:
 ```
 
 Arms, the two CI jobs (`tests`, `gnn-conformance`), the canonical pin
-`.github/gnn-pin.json` (schema `gnn-importer-pin/v1`, `v5.4.0`,
-`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`) and what the conformance job parses
+`.github/gnn-pin.json` (schema `gnn-importer-pin/v1`, `v5.4.1`,
+`1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`) and what the conformance job parses
 are documented in the [Run Guide](guides/RUN_GUIDE.md). Per-arm wall times and the
 collected test counts are generated into
 [`_generated/gate-facts.md`](_generated/gate-facts.md) by

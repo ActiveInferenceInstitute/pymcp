@@ -6,8 +6,8 @@
 
 It reads `.github/gnn-pin.json`, the canonical pin file (schema
 `gnn-importer-pin/v1`), which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.0`
-(`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`, recorded 2026-11-30). The script
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.1`
+(`1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`, recorded 2026-12-02). The script
 materializes that exact revision into an isolated `.gnn-venv/`, reused only when
 the installed parser's recorded git commit (`direct_url.json` →
 `vcs_info.commit_id`) equals the pin revision, so a same-version pin change
@@ -17,25 +17,14 @@ re-installs rather than testing the old parser.
 
 This member has **adopted** the
 [GNN–FEP shared-reader contract](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/workflows/gnn-fep.md).
-Inside `.gnn-venv/` the arm runs the reader the pin names:
-
-```bash
-python -m gnn.importers check --repo . --require-pointer \
-    --workflow .github/workflows/ci.yml --job gnn-conformance
-```
-
-The reader owns what this repository used to implement locally: pin discovery
-and shape, the pin's declared repository/tag/revision, `.github/GNN.md` (this
-file) naming the pin path, the revision, the workflow and the job key, and the
-syntax validation of every `*.gnn.md` specification with the pinned parser.
-There is no second pin reader in this checkout, and no copy of
-`src/gnn/importers.py`.
+The standalone producer bootstrap authenticates the installed parser, its
+Git origin and source inventory before it imports GNN. The same guarded
+process validates the pin, pointer and model syntax. The bootstrap and source
+manifest come from the [v5.4.1 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.4.1)
+and must match the reviewed SHA-256 digests in the conformance script.
 
 The pin was `v5.0.3` at `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1` until
-2026-11-12; that revision predates `src/gnn/importers.py` (added in `e6a9d3917`,
-first released in `v5.1.0`), which is why adoption was blocked rather than
-skipped. The pin now names `v5.4.0`, so the reader and the parser come from the
-same revision.
+2026-11-12. GNN first shipped the shared reader in v5.1.0.
 
 ## The type check
 
@@ -55,6 +44,7 @@ A corpus with no specifications is also a failure, not a skip:
 the arm refuses to print a verified verdict with nothing checked. A green GNN
 job means at least one `*.gnn.md` specification passed the identity check.
 
-The first run needs network access to install the pinned revision; after that
-`.gnn-venv/` is reused and the check is local. See the
+The first run installs the pin over the network. Repeated checks can reuse
+`.gnn-venv/` and take both local release files through `PYMCP_GNN_BOOTSTRAP`
+and `PYMCP_GNN_MANIFEST`. See the
 [Run Guide](../docs/guides/RUN_GUIDE.md) for the full gate.

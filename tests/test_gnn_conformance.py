@@ -1,7 +1,7 @@
 """Tests for the pinned GNN conformance gate (`./run.sh gnn`).
 
 The gate delegates pin, pointer and syntax validation to the shared reader
-(`python -m gnn.importers check`), which the pinned revision ships. These tests
+(the published producer bootstrap), which the pinned revision ships. These tests
 cover only what this repository still owns:
 
 * the bootstrap revision read, which has to exist before the pinned reader can
@@ -12,8 +12,7 @@ cover only what this repository still owns:
   and a warning sentinel (`1 == True`), so only an identity check is correct;
 * the corpus guard, because the checker reports "no files found" as its `2`
   sentinel and skipping the call would verify nothing;
-* the reader invocation, which is the contract's arm and must not silently lose
-  its pointer requirements.
+* file custody and pointer requirements for the shared reader.
 
 The script is imported by path because it lives in `scripts/`, not in the
 installed package. No `gnn` import happens at module scope, so these tests run
@@ -37,7 +36,7 @@ SPEC = importlib.util.spec_from_file_location(
 gnn_conformance = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(gnn_conformance)
 
-REVISION = "e2bba8ae2bb5c656558a59cfa5927229f3f4e436"
+REVISION = "1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91"
 
 
 class TestTypecheckVerdict(unittest.TestCase):
@@ -125,7 +124,7 @@ class TestBootstrapRevision(unittest.TestCase):
         self.assertEqual(gnn_conformance.pinned_revision(root), REVISION)
 
     def test_pin_without_a_revision_is_rejected(self):
-        for payload in ({}, {"tag": "v5.4.0"}, {"revision": ""}, {"revision": 5}):
+        for payload in ({}, {"tag": "v5.4.1"}, {"revision": ""}, {"revision": 5}):
             with self.subTest(payload=payload):
                 root = self._pin(payload)
                 with self.assertRaises(SystemExit) as raised:
@@ -161,16 +160,25 @@ class TestBootstrapRevision(unittest.TestCase):
 
 
 class TestReaderInvocation(unittest.TestCase):
-    def test_arm_runs_the_shared_reader(self):
-        self.assertEqual(
-            gnn_conformance.READER_ARGS[:4], ("-m", "gnn.importers", "check", "--repo")
-        )
+    def test_modified_bootstrap_is_refused_before_execution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bootstrap = Path(directory) / "gnn_bootstrap.py"
+            bootstrap.write_text("raise AssertionError('unverified code was executed')")
+            manifest = Path(directory) / "manifest.json"
+            buffer = io.StringIO()
+            with self.assertRaises(SystemExit), redirect_stderr(buffer):
+                gnn_conformance.qualify(REPO_ROOT, bootstrap, manifest)
+            self.assertIn("SHA-256 does not match", buffer.getvalue())
 
     def test_arm_requires_the_pointer_with_workflow_and_job(self):
-        args = gnn_conformance.READER_ARGS
-        self.assertIn("--require-pointer", args)
-        self.assertEqual(args[args.index("--workflow") + 1], ".github/workflows/ci.yml")
-        self.assertEqual(args[args.index("--job") + 1], "gnn-conformance")
+        self.assertEqual(
+            gnn_conformance.READER_OPTIONS,
+            {
+                "require_pointer": True,
+                "pointer_workflow": ".github/workflows/ci.yml",
+                "pointer_job": "gnn-conformance",
+            },
+        )
 
     def test_job_key_matches_the_committed_workflow(self):
         workflow = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text()
