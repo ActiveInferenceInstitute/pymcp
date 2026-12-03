@@ -36,7 +36,7 @@ SPEC = importlib.util.spec_from_file_location(
 gnn_conformance = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(gnn_conformance)
 
-REVISION = "1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91"
+REVISION = "574a43ed25670d52e1e6c0a8418ab25cb2f47041"
 
 
 class TestTypecheckVerdict(unittest.TestCase):
