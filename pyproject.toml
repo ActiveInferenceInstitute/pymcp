@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "pymdp-mcp"
 version = "1.0.3"
 authors = [
-  { name="MCP-PyMDP Contributors", email="contact@example.com" },
+  { name = "Active Inference Institute" },
 ]
 description = "Model Context Protocol (MCP) and REST interface for PyMDP active inference"
 readme = "README.md"
