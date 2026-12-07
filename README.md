@@ -239,7 +239,9 @@ are in [scripts/README.md](scripts/README.md).
 ```
 
 `./run.sh` is the single gate entry point; both CI jobs call its arms, so there
-is no second copy of a test or lint command anywhere. See the
+is no second copy of a test or lint command anywhere. Hosted GitHub Actions is
+currently unavailable for the organization, so the workflow does not run:
+`./run.sh all` run locally is the evidence for a change. See the
 [Run Guide](docs/guides/RUN_GUIDE.md) for the arm list and
 [`docs/_generated/gate-facts.md`](docs/_generated/gate-facts.md) for the
 generated test counts and per-arm wall times.
