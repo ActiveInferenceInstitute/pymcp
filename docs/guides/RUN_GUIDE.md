@@ -58,9 +58,9 @@ once and runs lint, docs and the full suite in that one environment. The
 `gnn-conformance` job installs no project dependency: `./run.sh gnn` builds its
 own `.gnn-venv/` (gitignored) for the parser.
 
-> GitHub Actions is billing-locked org-wide, so local runs are the only gate
-> that currently executes. `./run.sh all` locally is the substitute for a green
-> workflow.
+> Hosted GitHub Actions is currently unavailable for the Active Inference
+> Institute organization, so these jobs do not run. `./run.sh all` run locally
+> is the evidence for a change; report each arm as it ran.
 
 ## The GNN arm
 
