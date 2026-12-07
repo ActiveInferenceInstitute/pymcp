@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Package metadata
+- The MCP `serverInfo.version` and the REST OpenAPI `info.version` now come from
+  `mcp.__version__` instead of separate literals; `tests/test_version_metadata.py`
+  checks both against `pyproject.toml`.
+- `pyproject.toml` names the Active Inference Institute as author instead of a
+  placeholder `example.com` contact.
+
 ### Native contract cutover
 - Explicit native-object tool registry shared by MCP, REST and direct clients;
   bundled JSON-RPC initialization, strict schemas and bounded SSE channels.
