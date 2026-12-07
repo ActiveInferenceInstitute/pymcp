@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from .. import __version__
 from ..api import InvalidArguments, ToolRegistry, UnknownTool
 from ..outputs import OutputPolicy
 from ..utils import PyMDPInterface
@@ -22,7 +23,7 @@ def create_app(interface=None, output_root=None, instance_id=None):
     else:
         interface.output_policy = OutputPolicy(root)
     registry = ToolRegistry(interface)
-    app = FastAPI(title="PyMDP REST tools", version="1.0.3")
+    app = FastAPI(title="PyMDP REST tools", version=__version__)
     app.state.interface, app.state.registry = interface, registry
     app.state.instance_id = instance_id if instance_id is not None else os.environ.get("MCP_INSTANCE_ID")
     origins = [v.strip() for v in os.environ.get(

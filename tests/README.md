@@ -18,6 +18,7 @@ A focused receipt is not a replacement for the full gate or its measurements.
 | `test_mcp_tools.py` | REST/direct consumers, strict schemas, actual JSON/image bytes and errors |
 | `test_mcp_full.py` | Real stdio JSON-RPC and ASGI SSE lifecycle, budgets and disconnect cleanup |
 | `test_example_processes.py` | Real process ownership, readiness, deadlines, failures and measured examples |
+| `test_version_metadata.py` | One package version reported by `pyproject.toml`, the MCP handshake and the REST schema |
 
 `contract_support.py` supplies shared small inputs and real ASGI exchanges.
 `test_gnn_conformance.py` protects existing local GNN verdict handling; those

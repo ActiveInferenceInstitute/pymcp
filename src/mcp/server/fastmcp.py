@@ -9,6 +9,7 @@ import uuid
 from contextlib import asynccontextmanager, redirect_stdout
 from dataclasses import dataclass, field
 
+from .. import __version__
 from ..api import InvalidArguments, Tool, UnknownTool
 from ..utils import NumpyEncoder
 
@@ -149,7 +150,7 @@ class FastMCP:
             session.phase = "initializing"
             return {"jsonrpc": "2.0", "id": identity, "result": {
                 "protocolVersion": PROTOCOL_VERSION, "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": self.name, "version": "1.0.3"},
+                "serverInfo": {"name": self.name, "version": __version__},
             }}
         if method == "ping":
             if params:

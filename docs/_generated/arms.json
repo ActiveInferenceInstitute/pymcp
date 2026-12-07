@@ -3,41 +3,41 @@
     {
       "arm": "lint",
       "command": "./run.sh lint",
-      "seconds": 0.05,
+      "seconds": 0.18,
       "status": "pass"
     },
     {
       "arm": "test",
       "command": "./run.sh test",
-      "seconds": 62.06,
+      "seconds": 123.55,
       "status": "pass"
     },
     {
       "arm": "test-full",
       "command": "./run.sh test-full",
-      "seconds": 74.31,
+      "seconds": 86.84,
       "status": "pass"
     },
     {
       "arm": "links",
       "command": "./run.sh links",
-      "seconds": 0.2,
+      "seconds": 0.12,
       "status": "pass"
     },
     {
       "arm": "gnn",
       "command": "./run.sh gnn",
-      "seconds": 1.85,
+      "seconds": 6.9,
       "status": "pass"
     }
   ],
-  "commit": "f755c23",
+  "commit": "a879a9f",
   "host": "Linux x86_64",
-  "python": "3.12.15",
-  "recorded": "2026-12-03T01:23:35Z",
+  "python": "3.12.16",
+  "recorded": "2026-12-07T04:00:14Z",
   "schema": "pymcp-gate-facts/v1",
   "tests": {
-    "collected": 193,
+    "collected": 196,
     "files": {
       "tests/test_additional_functions.py": {
         "collected": 20,
@@ -78,9 +78,13 @@
       "tests/test_pymdp_interface.py": {
         "collected": 35,
         "slow": 0
+      },
+      "tests/test_version_metadata.py": {
+        "collected": 3,
+        "slow": 0
       }
     },
     "slow": 0
   },
-  "uv": "uv 0.13.7 (x86_64-unknown-linux-gnu)"
+  "uv": "uv 0.13.12 (093e301bd 2026-12-01 x86_64-unknown-linux-gnu)"
 }
