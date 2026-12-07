@@ -14,6 +14,10 @@ concurrency:
 permissions:
   contents: read
 
+# Hosted GitHub Actions is currently unavailable for the organization, so this
+# workflow does not run; the evidence for a change is `./run.sh all` run locally
+# (docs/guides/RUN_GUIDE.md). The jobs are kept in step with run.sh.
+#
 # Every gate command below is `./run.sh <arm>`, the same entry point a developer
 # runs locally. No pytest/ruff/check command is spelled out in this file: the
 # arms live in run.sh, their measured wall times in docs/_generated/gate-facts.md.
