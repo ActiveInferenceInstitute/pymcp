@@ -24,6 +24,7 @@ IMPORT_CHECK = """
 import importlib.util
 import json
 
+import pymdp_mcp
 
 spec = importlib.util.find_spec("mcp")
 print(json.dumps({
