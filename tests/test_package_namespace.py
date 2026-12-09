@@ -53,6 +53,12 @@ def resolve_in_subprocess() -> dict:
     return json.loads(completed.stdout)
 
 
+@pytest.fixture(scope="module")
+def import_paths():
+    """Resolve both modules once; importing pymdp_mcp dominates the check."""
+    return resolve_in_subprocess()
+
+
 def top_level_imports(path: Path):
     """Yield `(line, module)` for absolute imports in one Python file."""
     tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
@@ -82,10 +88,9 @@ def test_shipped_sources_never_import_the_mcp_name():
     assert not offenders, "shipped code must import pymdp_mcp, not mcp: " + ", ".join(offenders)
 
 
-def test_the_project_package_does_not_claim_the_mcp_name():
-    resolved = resolve_in_subprocess()
-    assert Path(resolved["pymdp_mcp"]).resolve() == (PACKAGE / "__init__.py").resolve()
-    sdk = resolved["mcp"]
+def test_the_project_package_does_not_claim_the_mcp_name(import_paths):
+    assert Path(import_paths["pymdp_mcp"]).resolve() == (PACKAGE / "__init__.py").resolve()
+    sdk = import_paths["mcp"]
     if sdk is not None:
         assert not Path(sdk).resolve().is_relative_to(SRC.resolve()), sdk
 
@@ -94,10 +99,9 @@ def test_the_project_package_does_not_claim_the_mcp_name():
     importlib.util.find_spec("mcp") is None,
     reason="official `mcp` SDK is not installed in the locked project environment",
 )
-def test_pymdp_mcp_and_official_sdk_import_side_by_side():
-    resolved = resolve_in_subprocess()
-    project_module = Path(resolved["pymdp_mcp"]).resolve()
-    sdk_module = Path(resolved["mcp"]).resolve()
+def test_pymdp_mcp_and_official_sdk_import_side_by_side(import_paths):
+    project_module = Path(import_paths["pymdp_mcp"]).resolve()
+    sdk_module = Path(import_paths["mcp"]).resolve()
     assert project_module == (PACKAGE / "__init__.py").resolve()
     assert project_module != sdk_module
     assert not sdk_module.is_relative_to(SRC.resolve())
