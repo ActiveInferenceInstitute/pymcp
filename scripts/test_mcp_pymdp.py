@@ -6,8 +6,8 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from mcp.outputs import OutputPolicy
-from mcp.utils import PyMDPInterface
+from pymdp_mcp.outputs import OutputPolicy
+from pymdp_mcp.utils import PyMDPInterface
 
 
 def require(result):

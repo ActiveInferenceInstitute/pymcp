@@ -6,8 +6,8 @@ from urllib.parse import urlencode, urlsplit
 
 import numpy as np
 
-from mcp.environments import CustomEnvironment
-from mcp.utils import PyMDPInterface
+from pymdp_mcp.environments import CustomEnvironment
+from pymdp_mcp.utils import PyMDPInterface
 
 ROOT = Path(__file__).resolve().parents[1]
 ONE_CELL = {"A": [[[1]], [[1], [0]]], "B": [[[[1]]]], "C": [[0], [0, 0]], "D": [[1]]}
@@ -39,7 +39,7 @@ def chain():
 
 
 def rectangular(**settings):
-    from mcp.testing.fixtures import create_gridworld_generative_model
+    from pymdp_mcp.testing.fixtures import create_gridworld_generative_model
     interface = PyMDPInterface(**settings)
     model = create_gridworld_generative_model([2, 3], [1, 2])
     model["C"] = [[0, 1, 2, 0, 0, 3], [0, 0]]
