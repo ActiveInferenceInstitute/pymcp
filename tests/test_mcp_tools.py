@@ -10,7 +10,13 @@ from unittest.mock import patch
 import pytest
 from PIL import Image
 
-from pymdp_mcp.client import ClientError, DirectMCPClient, MCPClient, MCPToolKit, RemoteError
+from pymdp_mcp.client import (
+    ClientError,
+    DirectMCPClient,
+    MCPClient,
+    MCPToolKit,
+    RemoteError,
+)
 from pymdp_mcp.client.config import (
     DEFAULT_CONFIG,
     get_server_url,
