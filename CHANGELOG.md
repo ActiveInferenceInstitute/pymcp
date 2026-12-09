@@ -4,11 +4,23 @@ All notable changes to `pymcp` (package `pymdp-mcp`) are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-09
+
+### Breaking changes — import package renamed to `pymdp_mcp`
+
+- The wheel now ships `src/pymdp_mcp` as the import package `pymdp_mcp`.
+  `src/mcp` and the top-level `mcp` import name are gone, with no compatibility
+  shim: a shim named `mcp` would itself shadow the official MCP Python SDK.
+- Migration: `from mcp.<module> import ...` becomes
+  `from pymdp_mcp.<module> import ...`; the direct uvicorn target is
+  `pymdp_mcp.server.app:create_app --factory`. No runtime behavior changed.
+- `tests/test_package_namespace.py` pins the layout: the source tree and the
+  wheel target ship only `pymdp_mcp`, and when the official `mcp` SDK is
+  installed in the same environment both import with distinct origins.
 
 ### Package metadata
 - The MCP `serverInfo.version` and the REST OpenAPI `info.version` now come from
-  `mcp.__version__` instead of separate literals; `tests/test_version_metadata.py`
+  `pymdp_mcp.__version__` instead of separate literals; `tests/test_version_metadata.py`
   checks both against `pyproject.toml`.
 - `pyproject.toml` names the Active Inference Institute as author instead of a
   placeholder `example.com` contact.
@@ -124,7 +136,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   passed, also from a frozen lock under Python 3.12.
 - Documented the role of each server entry point, and corrected the backlog
   wording that described `scripts/start_mcp_server.py` as a near-duplicate of
-  `src/mcp/server/app.py`: the script is the legacy standalone REST server and
+  `src/pymdp_mcp/server/app.py`: the script is the legacy standalone REST server and
   shares little code with the current app.
 
 ## [1.0.3] - 2026-08-01

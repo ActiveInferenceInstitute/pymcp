@@ -10,15 +10,21 @@ from unittest.mock import patch
 import pytest
 from PIL import Image
 
-from mcp.client import ClientError, DirectMCPClient, MCPClient, MCPToolKit, RemoteError
-from mcp.client.config import (
+from pymdp_mcp.client import (
+    ClientError,
+    DirectMCPClient,
+    MCPClient,
+    MCPToolKit,
+    RemoteError,
+)
+from pymdp_mcp.client.config import (
     DEFAULT_CONFIG,
     get_server_url,
     load_config,
     merge_configs,
     save_config,
 )
-from mcp.server.app import create_app
+from pymdp_mcp.server.app import create_app
 from tests.contract_support import ONE_CELL, ASGISession, asgi_request, document, ok
 
 

@@ -20,11 +20,11 @@ is not a promise to expose every upstream capability unchanged.
 The integration has four layers:
 
 1. **MCP server** — `src/main.py` starts the bundled JSON-RPC
-   implementation (`src/mcp/server/fastmcp.py`) over SSE or stdio.
-2. **FastAPI HTTP server** — `src/mcp/server/app.py:create_app` constructs
+   implementation (`src/pymdp_mcp/server/fastmcp.py`) over SSE or stdio.
+2. **FastAPI HTTP server** — `src/pymdp_mcp/server/app.py:create_app` constructs
    an independent REST instance.
-3. **Registry and core** — `mcp.api.ToolRegistry` exposes explicit strict
-   schemas and dispatches to `PyMDPInterface` in `src/mcp/utils.py`.
+3. **Registry and core** — `pymdp_mcp.api.ToolRegistry` exposes explicit strict
+   schemas and dispatches to `PyMDPInterface` in `src/pymdp_mcp/utils.py`.
    The core owns native agents, environment objects, priors, pending actions,
    bounded histories and logs.
 4. **PyMDP dependency** — the installed `inferactively-pymdp` Agent receives

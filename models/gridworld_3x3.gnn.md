@@ -28,7 +28,7 @@ prior is uniform over the nine cells.
 
 This is the deterministic test/reference model used by
 `tests/test_pymdp_interface.py::test_visualize_simulation`, aligned with the
-four-action `src/mcp/environments/gridworld.py` environment. It deliberately
+four-action `src/pymdp_mcp/environments/gridworld.py` environment. It deliberately
 does not express the random `define_generative_model()` builder or the
 five-action `create_gridworld_agent()` path; those are construction helpers,
 not this fixed executable model. It also omits policy selection, expected free

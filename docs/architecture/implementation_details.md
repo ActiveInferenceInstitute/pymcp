@@ -45,7 +45,7 @@ caller's trusted local destination, not an arbitrary server path.
 
 ## Clients and processes
 
-Import `MCPClient`, `DirectMCPClient` and `MCPToolKit` from `mcp.client`.
+Import `MCPClient`, `DirectMCPClient` and `MCPToolKit` from `pymdp_mcp.client`.
 Direct mode is explicit registry dispatch; it does not import `src/main.py`,
 probe HTTP, construct mock contexts or fall back after a remote failure.
 Client/remote errors propagate. Config contains `server{host,port,use_ssl}`,

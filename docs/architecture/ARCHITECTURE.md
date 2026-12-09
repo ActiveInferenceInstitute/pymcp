@@ -17,15 +17,15 @@ flowchart LR
 | Source | Responsibility |
 | --- | --- |
 | `src/main.py` | Bundled MCP entry point |
-| `src/mcp/api.py` | Explicit tool registry, discovery, strict argument schemas, dispatch lock |
-| `src/mcp/models.py` | Native model/settings admission and trusted limits |
-| `src/mcp/utils.py` | Native Agent calls, predictive priors, pending-action commits, runs, sessions and numerical helpers |
-| `src/mcp/environments/` | Real grid/custom objects and fixed observation contracts |
-| `src/mcp/outputs.py` | Primary/companion path confinement and owned output writes |
-| `src/mcp/server/fastmcp.py` | JSON-RPC lifecycle, stdio and bounded SSE channels |
-| `src/mcp/server/app.py` | Explicit REST application factory, independent instance state |
-| `src/mcp/client/` | HTTP client, explicit direct client, configuration and toolkit |
-| `src/mcp/visualization/`, `belief_dynamics.py` | Actual model/history plots and derived measurements |
+| `src/pymdp_mcp/api.py` | Explicit tool registry, discovery, strict argument schemas, dispatch lock |
+| `src/pymdp_mcp/models.py` | Native model/settings admission and trusted limits |
+| `src/pymdp_mcp/utils.py` | Native Agent calls, predictive priors, pending-action commits, runs, sessions and numerical helpers |
+| `src/pymdp_mcp/environments/` | Real grid/custom objects and fixed observation contracts |
+| `src/pymdp_mcp/outputs.py` | Primary/companion path confinement and owned output writes |
+| `src/pymdp_mcp/server/fastmcp.py` | JSON-RPC lifecycle, stdio and bounded SSE channels |
+| `src/pymdp_mcp/server/app.py` | Explicit REST application factory, independent instance state |
+| `src/pymdp_mcp/client/` | HTTP client, explicit direct client, configuration and toolkit |
+| `src/pymdp_mcp/visualization/`, `belief_dynamics.py` | Actual model/history plots and derived measurements |
 
 ## Ownership and boundaries
 
@@ -41,7 +41,7 @@ separate. See the [complete lifecycle](../reference/mcp_tools.md).
 
 Public matrices are unbatched; batching is an internal Agent boundary.
 Transport adapters do not invent observations, models, histories or free-energy
-components. The bundled `mcp` package is not an official-SDK adoption.
+components. The bundled `pymdp_mcp` package is not an official-SDK adoption.
 
 ## Operating boundary
 
