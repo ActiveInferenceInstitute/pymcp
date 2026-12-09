@@ -9,16 +9,16 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from mcp.api import ToolRegistry
-from mcp.models import Limits
-from mcp.outputs import OutputPolicy
-from mcp.server.app import create_app
-from mcp.testing.helpers import (
+from pymdp_mcp.api import ToolRegistry
+from pymdp_mcp.models import Limits
+from pymdp_mcp.outputs import OutputPolicy
+from pymdp_mcp.server.app import create_app
+from pymdp_mcp.testing.helpers import (
     generate_test_report,
     plot_test_results,
     save_test_results,
 )
-from mcp.visualization import (
+from pymdp_mcp.visualization import (
     create_simulation_animation,
     visualize_expected_free_energy,
     visualize_free_energy_components,
@@ -53,7 +53,7 @@ def test_rectangular_trajectory_uses_actual_positions_columns_and_final_endpoint
 
 
 def test_model_roundtrip_renderer_keeps_unbatched_asymmetric_axes_and_signed_C(tmp_path, monkeypatch):
-    from mcp.utils import PyMDPInterface
+    from pymdp_mcp.utils import PyMDPInterface
     core = PyMDPInterface()
     model = {"A": [[[0.8, 0.3, 0.1], [0.2, 0.7, 0.9]]],
              "B": [np.stack((np.eye(3), np.roll(np.eye(3), 1, axis=0)), axis=2).tolist()],

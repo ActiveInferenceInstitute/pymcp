@@ -8,7 +8,7 @@ one strict registry and `PyMDPInterface`; their instances do not share state.
 ```
 src/
   main.py                  # MCP server entry point (FastMCP over SSE / stdio)
-  mcp/
+  pymdp_mcp/
     __init__.py            # package version and metadata
     api.py                 # explicit tool registry and strict native schemas
     models.py              # model/settings admission and trusted limits
@@ -29,8 +29,8 @@ src/
 | Module | Role |
 | --- | --- |
 | `main.py` | MCP server (SSE default, `TRANSPORT=stdio` optional). |
-| `mcp/server/app.py` | FastAPI REST server. |
-| `mcp/utils.py` | `PyMDPInterface` — every tool and endpoint delegates here. |
+| `pymdp_mcp/server/app.py` | FastAPI REST server. |
+| `pymdp_mcp/utils.py` | `PyMDPInterface` — every tool and endpoint delegates here. |
 
 See [`../docs/architecture/ARCHITECTURE.md`](../docs/architecture/ARCHITECTURE.md) for the module diagram
 and request lifecycle, and [`../docs/architecture/implementation_details.md`](../docs/architecture/implementation_details.md)
@@ -47,5 +47,5 @@ Nothing in this tree is executed on its own except the entry points above; see
 - Keep transports thin: add admitted core behavior and an explicit registry
   entry/schema together; public attributes are not automatically tools.
 - Convert NumPy/JAX values to plain JSON at the boundary (see
-  [`mcp/utils.py`](mcp/utils.py)).
+  [`pymdp_mcp/utils.py`](pymdp_mcp/utils.py)).
 - Do not vendor PyMDP; call the installed `inferactively-pymdp` package.

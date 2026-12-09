@@ -13,7 +13,7 @@ The package includes the following components:
 """
 
 # Version information
-__version__ = "1.0.3"
+__version__ = "2.0.0"
 
 # Import client components
 from .client import (

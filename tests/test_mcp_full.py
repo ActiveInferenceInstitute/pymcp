@@ -11,9 +11,9 @@ from unittest.mock import patch
 
 import pytest
 
-from mcp.api import ToolRegistry
-from mcp.server.fastmcp import FastMCP, ProtocolSession
-from mcp.utils import PyMDPInterface
+from pymdp_mcp.api import ToolRegistry
+from pymdp_mcp.server.fastmcp import FastMCP, ProtocolSession
+from pymdp_mcp.utils import PyMDPInterface
 from tests.contract_support import (
     INITIALIZE,
     INITIALIZED,

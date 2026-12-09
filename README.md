@@ -63,12 +63,12 @@ flowchart LR
     end
 
     subgraph Servers
-        C["FastMCP (SSE / stdio)<br/>src/main.py · src/mcp/server/fastmcp.py"]
-        D["FastAPI (HTTP)<br/>src/mcp/server/app.py"]
+        C["FastMCP (SSE / stdio)<br/>src/main.py · src/pymdp_mcp/server/fastmcp.py"]
+        D["FastAPI (HTTP)<br/>src/pymdp_mcp/server/app.py"]
     end
 
     subgraph Core
-        E["PyMDPInterface<br/>src/mcp/utils.py"]
+        E["PyMDPInterface<br/>src/pymdp_mcp/utils.py"]
     end
 
     subgraph Engine
@@ -112,8 +112,14 @@ When dependency provisioning is authorized, use the committed frozen lock:
 ./run.sh setup
 ```
 
-`inferactively-pymdp` is already declared; do not independently upgrade it or
-install the official `mcp` package over this bundled namespace.
+`inferactively-pymdp` is already declared; do not independently upgrade it.
+
+> **2.0.0 — import package renamed.** The distribution `pymdp-mcp` now ships
+> the import package `pymdp_mcp`, not `mcp`. Replace `from mcp…` with
+> `from pymdp_mcp…`. There is no compatibility shim: a top-level `mcp` package
+> would shadow the official Model Context Protocol SDK, so both can now be
+> installed in one environment. See the [changelog](CHANGELOG.md).
+
 For an existing prepared environment, launch its interpreter directly with
 this checkout's `src` selected. Docker provisions uv 0.13.8 and a frozen,
 no-dev/non-editable environment; source tests do not qualify the image.
@@ -124,7 +130,7 @@ See [setup](docs/guides/setup.md) for exact launch and exposure boundaries.
 ## Quickstart (interface directly)
 
 ```python
-from mcp.utils import PyMDPInterface
+from pymdp_mcp.utils import PyMDPInterface
 
 pymdp = PyMDPInterface()
 
@@ -212,10 +218,10 @@ PYTHONPATH="$PWD/src" "$PROJECT_PY" -B src/main.py --transport sse --host 127.0.
 PYTHONPATH="$PWD/src" "$PROJECT_PY" -B scripts/start_fastapi_server.py --host 127.0.0.1 --port 8080 --output-dir /path/to/owned-output
 ```
 
-The direct uvicorn target is `mcp.server.app:create_app --factory --workers 1`,
+The direct uvicorn target is `pymdp_mcp.server.app:create_app --factory --workers 1`,
 with explicit loopback binding and no reload. The eager `:app`, duplicate
 `start_mcp_server.py` and automatic remote-to-direct fallback are retired.
-Import `DirectMCPClient` explicitly from `mcp.client` when local mode is wanted.
+Import `DirectMCPClient` explicitly from `pymdp_mcp.client` when local mode is wanted.
 
 REST tool bodies contain native `params` objects, not stringified models;
 success has one result envelope, unwrapped once by the client. PNG/SVG routes

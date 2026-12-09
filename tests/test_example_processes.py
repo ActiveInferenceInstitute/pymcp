@@ -12,7 +12,7 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 
-from mcp.client import DirectMCPClient
+from pymdp_mcp.client import DirectMCPClient
 from scripts import run_all_examples as owner
 from scripts.example_support import evaluate_cases, grid_case
 from scripts.pymcp_examples_fixed import free_energy_calculation

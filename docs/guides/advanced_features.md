@@ -20,7 +20,7 @@ Terminal flags do not silently shorten the default fixed-step execution.
 
 ## Visualization and analysis
 
-The actual interface methods invoke renderers under `src/mcp/visualization/`
+The actual interface methods invoke renderers under `src/pymdp_mcp/visualization/`
 and belief-history analysis, not retired extension injection.
 Plots use complete measured policy/energy/history records, distinguish
 pre-transition state from next-state fields and include final endpoints.
@@ -39,7 +39,7 @@ Sessions are core-owned, bounded and process-local. Repeated runs accumulate
 real history and run IDs; restart loses that state. Bindings are idempotent
 only when the existing agent/environment pair agrees.
 
-Import `MCPClient`, `DirectMCPClient` and `MCPToolKit` from `mcp.client`.
+Import `MCPClient`, `DirectMCPClient` and `MCPToolKit` from `pymdp_mcp.client`.
 The HTTP client unwraps one native result envelope. The direct client
 dispatches explicitly to the same registry without a server, source-main
 import, mock context or remote-failure fallback.
@@ -47,7 +47,7 @@ Images are actual PNG/SVG bytes; toolkit downloads belong to the caller.
 
 ## Operating boundary
 
-Use `mcp.server.app:create_app --factory --workers 1` for direct uvicorn
+Use `pymdp_mcp.server.app:create_app --factory --workers 1` for direct uvicorn
 launch, or the supported launcher in [setup](setup.md). No reload,
 multi-worker state sharing or server authentication is implemented.
 MCP defaults to loopback; CORS and optional client token headers do not

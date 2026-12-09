@@ -6,10 +6,10 @@ import numpy as np
 import pytest
 from pymdp.agent import Agent
 
-from mcp.environments import GridWorldEnvironment
-from mcp.models import Limits
-from mcp.testing.fixtures import create_gridworld_generative_model
-from mcp.utils import PyMDPInterface
+from pymdp_mcp.environments import GridWorldEnvironment
+from pymdp_mcp.models import Limits
+from pymdp_mcp.testing.fixtures import create_gridworld_generative_model
+from pymdp_mcp.utils import PyMDPInterface
 from tests.contract_support import ONE_CELL, ok, one_cell
 
 
@@ -171,7 +171,7 @@ def test_one_hot_has_linear_cost_with_a_bounded_allocator():
 
 def test_retention_ids_fifo_and_no_history_contract():
     interface = one_cell(limits=Limits(max_runs=2, max_logs=2))
-    with patch("mcp.utils.time.time", return_value=1):
+    with patch("pymdp_mcp.utils.time.time", return_value=1):
         runs = [ok(interface.run_simulation("a", "e", 1)) for _ in range(3)]
     ids = [run["simulation_id"] for run in runs]
     assert len(set(ids)) == 3

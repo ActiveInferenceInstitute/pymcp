@@ -17,7 +17,7 @@ An MCP server and FastAPI backend for PyMDP active-inference agents — expose t
 | Path | What it is |
 | --- | --- |
 | `src/main.py` | MCP server entry point (FastMCP over SSE / stdio). |
-| `src/mcp/` | Core package: `utils.py` (`PyMDPInterface`), servers, clients, environments, visualization. See [`src/README.md`](src/README.md). |
+| `src/pymdp_mcp/` | Core package: `utils.py` (`PyMDPInterface`), servers, clients, environments, visualization. See [`src/README.md`](src/README.md). |
 | `tests/` | pytest suite; counts and the `slow` split are generated into [`docs/_generated/gate-facts.md`](docs/_generated/gate-facts.md). See [`tests/README.md`](tests/README.md). |
 | `run.sh` | The gate: one arm per command, and the exact commands CI runs. Hosted GitHub Actions is currently unavailable for the organization, so `./run.sh all` run locally is the merge evidence. See [`docs/guides/RUN_GUIDE.md`](docs/guides/RUN_GUIDE.md). |
 | `scripts/` | Repo tooling (`run.sh` helpers, doc checks), examples, legacy runners. See [`scripts/README.md`](scripts/README.md). |

@@ -4,8 +4,9 @@
 
 Python >=3.12 and the resolved project dependencies are required.
 `inferactively-pymdp>=1.0.5` is declared and locked at 1.0.5; do not install
-another backend independently of the lock. This project owns the bundled
-`mcp` namespace, not the official SDK package.
+another backend independently of the lock. Since 2.0.0 the import package is
+`pymdp_mcp`; there is no top-level `mcp` shim, so the official `mcp` SDK can
+be installed in the same environment without shadowing this project.
 
 When dependency provisioning is authorized, the existing setup arm uses
 `./run.sh setup` and the frozen lock. Provisioning is separate from starting an
@@ -42,9 +43,9 @@ JSON-RPC messages to the returned session-specific `/messages` endpoint.
 PYTHONPATH="$PWD/src" "$PROJECT_PY" -B scripts/start_fastapi_server.py --host 127.0.0.1 --port 8080 --output-dir /path/to/owned-output
 ```
 
-The equivalent application factory is `mcp.server.app:create_app`; if invoking
+The equivalent application factory is `pymdp_mcp.server.app:create_app`; if invoking
 uvicorn directly, use `--factory --workers 1 --host 127.0.0.1`.
-There is no eager `mcp.server.app:app`. Reload and multiple workers are not
+There is no eager `pymdp_mcp.server.app:app`. Reload and multiple workers are not
 supported because registries are process-local. The retired
 `scripts/start_mcp_server.py` is not an entry point.
 
@@ -62,7 +63,7 @@ is implemented. Client config `server{host,port,use_ssl}`,
 `auth{enabled,token}`, `options{timeout}` controls destinations, timeout and
 optional outbound token headers; it does not create a server auth/retry layer.
 
-`DirectMCPClient` is an explicit in-process alternative from `mcp.client`.
+`DirectMCPClient` is an explicit in-process alternative from `pymdp_mcp.client`.
 It never probes a remote server or falls back after a remote failure.
 MCP, REST and direct instances share a contract, not state.
 

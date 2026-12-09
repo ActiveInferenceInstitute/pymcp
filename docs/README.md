@@ -82,7 +82,7 @@ collected test counts are generated into
 ```
 src/
   main.py                  # MCP tools over FastMCP (SSE / stdio) — entry point
-  mcp/
+  pymdp_mcp/
     utils.py               # PyMDPInterface — the core integration layer
     server/app.py          # FastAPI HTTP server (uvicorn)
     server/fastmcp.py      # Bundled FastMCP implementation

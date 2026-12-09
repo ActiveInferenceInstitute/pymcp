@@ -7,9 +7,9 @@ import os
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 
-from mcp.api import ToolRegistry
-from mcp.server.fastmcp import FastMCP
-from mcp.utils import PyMDPInterface
+from pymdp_mcp.api import ToolRegistry
+from pymdp_mcp.server.fastmcp import FastMCP
+from pymdp_mcp.utils import PyMDPInterface
 
 
 @dataclass

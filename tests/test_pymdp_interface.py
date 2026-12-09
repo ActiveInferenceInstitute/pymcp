@@ -4,9 +4,9 @@ import copy
 import numpy as np
 import pytest
 
-from mcp.models import Limits
-from mcp.testing.fixtures import create_simple_generative_model
-from mcp.utils import PyMDPInterface
+from pymdp_mcp.models import Limits
+from pymdp_mcp.testing.fixtures import create_simple_generative_model
+from pymdp_mcp.utils import PyMDPInterface
 from tests.contract_support import ok, one_cell
 
 
