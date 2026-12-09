@@ -16,7 +16,6 @@ from pathlib import Path
 
 import pytest
 
-import pymdp_mcp
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -26,7 +25,6 @@ IMPORT_CHECK = """
 import importlib.util
 import json
 
-import pymdp_mcp
 
 spec = importlib.util.find_spec("mcp")
 print(json.dumps({
