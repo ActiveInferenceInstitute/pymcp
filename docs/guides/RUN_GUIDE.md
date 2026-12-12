@@ -101,10 +101,23 @@ same `2` sentinel, so the arm refuses to verify a checkout with no
 specification to check. Regression tests for those cases live in
 `tests/test_gnn_conformance.py`.
 
-The first run installs the pinned revision over the network. For offline
-checks with a prepared `.gnn-venv/`, set `PYMCP_GNN_BOOTSTRAP` to the
-released `gnn_bootstrap.py` file and `PYMCP_GNN_MANIFEST` to the released
-`v6.0.0-source-manifest.json` file. Both files are checked on every run.
+The first run installs the pinned revision over the network. To prepare for
+offline checks, download the [bootstrap](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py)
+and [v6.0.0 source manifest](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/v6.0.0-source-manifest.json)
+from the immutable producer resource commit used by the conformance script.
+Save them under their original filenames and verify both files from the
+download directory.
+
+```bash
+sha256sum --check <<'SHA256SUMS'
+e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2  gnn_bootstrap.py
+2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03  v6.0.0-source-manifest.json
+SHA256SUMS
+```
+
+From the repository root, point `PYMCP_GNN_BOOTSTRAP` and
+`PYMCP_GNN_MANIFEST` at those two verified local files and run `./run.sh gnn`
+with the prepared `.gnn-venv/`. Both files are checked on every run.
 
 ## Refreshing the generated facts
 
