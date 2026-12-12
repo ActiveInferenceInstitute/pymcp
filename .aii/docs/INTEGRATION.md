@@ -32,7 +32,7 @@
 | --- | --- | --- |
 | `ActiveInferenceInstitute/InstituteOS` | `referenced-by` | Federated via the InstituteOS .aii manifest. |
 | `ActiveInferenceInstitute/Active_Inference_Ontology` | `references` | Uses Active Inference Ontology terms. |
-| `ActiveInferenceInstitute/pymdp` | `depends-on` | Consumes the pymdp active-inference library. |
+| `ActiveInferenceInstitute/pymdp` | `depends-on` | Consumes the pymdp active-inference library. Cite Heins et al. (2022), pymdp: A Python library for active inference in discrete state spaces (DOI 10.21105/joss.04098). |
 
 ## Key artifacts
 
