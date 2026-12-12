@@ -1,7 +1,7 @@
 # AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
 meta:
   sidecar_version: 1.2.1
-  updated: '2026-11-12'
+  updated: '2026-12-12'
 repo:
   name: pymcp
   slug: pymcp
@@ -25,7 +25,10 @@ ecosystem:
     note: Uses Active Inference Ontology terms.
   - repo: ActiveInferenceInstitute/pymdp
     relation: depends-on
-    note: Consumes the pymdp active-inference library.
+    note: >-
+      Consumes the pymdp active-inference library. Cite Heins et al. (2022),
+      pymdp: A Python library for active inference in discrete state spaces
+      (DOI 10.21105/joss.04098).
   links:
     github: https://github.com/ActiveInferenceInstitute/pymcp
     website: https://www.activeinference.org
@@ -57,7 +60,6 @@ artifacts:
 provenance:
   license: MIT
   citation:
-    doi: 10.21105/joss.04098
     text: Active Inference Institute — pymcp.
 instituteos:
   tags:
