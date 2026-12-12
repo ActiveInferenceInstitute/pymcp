@@ -19,9 +19,11 @@ This member has **adopted** the
 [GNN–FEP shared-reader contract](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/workflows/gnn-fep.md).
 The standalone producer bootstrap authenticates the installed parser, its
 Git origin and source inventory before it imports GNN. The same guarded
-process validates the pin, pointer and model syntax. The bootstrap and source
-manifest come from the [v6.0.0 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v6.0.0)
-and must match the reviewed SHA-256 digests in the conformance script.
+process validates the pin, pointer and model syntax. The conformance script
+downloads the bootstrap and source manifest from the immutable producer
+resource commit and checks their reviewed SHA-256 digests. Follow the
+[offline resource instructions](../docs/guides/RUN_GUIDE.md#the-gnn-arm)
+to prepare and verify local copies.
 
 The pin was `v5.0.3` at `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1` until
 2026-11-12. GNN first shipped the shared reader in v5.1.0.
