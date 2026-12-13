@@ -102,3 +102,10 @@ tests/                     # Test suite (run with pytest)
 - [Reference](reference/README.md)
 - [Development](development/README.md)
 - [Manuscript source and render](manuscript/README.md)
+
+## Do two transports preserve the same session behavior?
+
+Choose one registry operation from the [shared contract](manuscript/01_contract.md).
+Replay the same input in fresh sessions using the
+[lifecycle rules](manuscript/02_lifecycle.md). Compare the returned value and the next
+state separately. Equal first responses can conceal differences in session persistence.
