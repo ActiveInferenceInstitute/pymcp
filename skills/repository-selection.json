@@ -1,0 +1,40 @@
+{
+  "schema": "aii-host-skill-bundle/v1",
+  "host_repository": "ActiveInferenceInstitute/pymcp",
+  "host_baseline": "08a0e34a111aa1e8e4797552d7ca61ddc6467af0",
+  "skills_source": {
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
+  },
+  "selected_ids": [
+    "aii-check-release-compatibility",
+    "aii-discrete-perception",
+    "aii-validate-gnn"
+  ],
+  "selection": {
+    "repository": "ActiveInferenceInstitute/pymcp",
+    "revision": "a64875475881f0a486bcdc466e48735e58b91569",
+    "url": "https://github.com/ActiveInferenceInstitute/pymcp/blob/a64875475881f0a486bcdc466e48735e58b91569/docs/guides/RUN_GUIDE.md",
+    "direct_skills": [
+      "aii-check-release-compatibility",
+      "aii-discrete-perception"
+    ],
+    "prerequisite_skills": [
+      "aii-validate-gnn"
+    ],
+    "routes": [
+      {
+        "route_id": "repo-982213757",
+        "revision": "a64875475881f0a486bcdc466e48735e58b91569",
+        "url": "https://github.com/ActiveInferenceInstitute/pymcp/blob/a64875475881f0a486bcdc466e48735e58b91569/docs/guides/RUN_GUIDE.md",
+        "runtime": null,
+        "skills": [
+          "aii-discrete-perception",
+          "aii-check-release-compatibility"
+        ],
+        "qualification": "reference",
+        "run_ids": []
+      }
+    ]
+  }
+}
