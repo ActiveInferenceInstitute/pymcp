@@ -1,0 +1,13 @@
+{
+  "figures": [
+    {
+      "caption": "Policy inference consumes the current beliefs. A repeated selection returns the pending action. A matching step or explicit commit consumes the token.",
+      "filename": "steps.png",
+      "generated_by": "docs/manuscript/figures/steps.svg",
+      "label": "fig:opening-steps",
+      "metadata": {
+        "alt_text": "Policy inference consumes the current beliefs. A repeated selection returns the pending action. A matching step or explicit commit consumes the token."
+      }
+    }
+  ]
+}
