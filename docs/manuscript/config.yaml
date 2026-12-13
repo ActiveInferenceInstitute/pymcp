@@ -1,4 +1,9 @@
 paper:
+  frontmatter:
+    - front_steps.md
+  cover:
+    image: figures/cover.png
+    alt: "The likelihood uses observation and state axes. The transition adds an action axis. State priors and signed outcome utilities are one dimensional."
   title: "A Transport-Independent Contract for PyMDP Active Inference"
   subtitle: "Model admission, action commit and evidence in PyMCP"
 

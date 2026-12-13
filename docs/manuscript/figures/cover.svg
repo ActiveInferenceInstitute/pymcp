@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 950" width="1120" height="950" role="img" font-family="Helvetica, Arial, sans-serif"><title>Which axes does the model use?</title><desc>The likelihood uses observation and state axes. The transition adds an action axis. State priors and signed outcome utilities are one dimensional.</desc>
+<rect x="0" y="0" width="1120" height="950" fill="#141414" stroke="none" stroke-width="1"/>
+<rect x="54" y="57" width="13" height="13" fill="#ff675d" stroke="none" stroke-width="1"/>
+<text x="84.00" y="74.00" font-size="25" font-weight="700" text-anchor="start" fill="#ff675d">DISCRETE MODEL INTERFACE</text>
+<text x="50.00" y="145.00" font-size="49" font-weight="700" text-anchor="start" fill="#ffffff">Which axes does the model use?</text>
+<path d="M54.00 185.00 L1066.00 185.00" stroke="#444444" fill="none" stroke-width="2" />
+<text x="175.00" y="289.00" font-size="58" font-weight="700" text-anchor="middle" fill="#ffffff">A</text>
+<rect x="87" y="392" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="127" y="392" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="167" y="392" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="207" y="392" width="36" height="36" fill="#ff675d" stroke="#141414" stroke-width="1"/>
+<rect x="87" y="432" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="127" y="432" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="167" y="432" width="36" height="36" fill="#ff675d" stroke="#141414" stroke-width="1"/>
+<rect x="207" y="432" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="87" y="472" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="127" y="472" width="36" height="36" fill="#ff675d" stroke="#141414" stroke-width="1"/>
+<rect x="167" y="472" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="207" y="472" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="87" y="512" width="36" height="36" fill="#ff675d" stroke="#141414" stroke-width="1"/>
+<rect x="127" y="512" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="167" y="512" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="207" y="512" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<text x="175.00" y="632.00" font-size="29" font-weight="700" text-anchor="middle" fill="#ffffff">Likelihood</text>
+<text x="175.00" y="682.00" font-size="22" font-weight="400" text-anchor="middle" fill="#c4c4c4">outcome × state</text>
+<text x="431.00" y="289.00" font-size="58" font-weight="700" text-anchor="middle" fill="#ffffff">B</text>
+<rect x="377" y="350" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="417" y="350" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="457" y="350" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="497" y="350" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="377" y="390" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="417" y="390" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="457" y="390" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="497" y="390" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="377" y="430" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="417" y="430" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="457" y="430" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="497" y="430" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="377" y="470" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="417" y="470" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="457" y="470" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="497" y="470" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="360" y="371" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="400" y="371" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="440" y="371" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="480" y="371" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="360" y="411" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="400" y="411" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="440" y="411" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="480" y="411" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="360" y="451" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="400" y="451" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="440" y="451" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="480" y="451" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="360" y="491" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="400" y="491" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="440" y="491" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="480" y="491" width="36" height="36" fill="#333" stroke="#141414" stroke-width="1"/>
+<rect x="343" y="392" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="383" y="392" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="423" y="392" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="463" y="392" width="36" height="36" fill="#ff675d" stroke="#141414" stroke-width="1"/>
+<rect x="343" y="432" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="383" y="432" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="423" y="432" width="36" height="36" fill="#ff675d" stroke="#141414" stroke-width="1"/>
+<rect x="463" y="432" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="343" y="472" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="383" y="472" width="36" height="36" fill="#ff675d" stroke="#141414" stroke-width="1"/>
+<rect x="423" y="472" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="463" y="472" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="343" y="512" width="36" height="36" fill="#ff675d" stroke="#141414" stroke-width="1"/>
+<rect x="383" y="512" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="423" y="512" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="463" y="512" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<text x="431.00" y="632.00" font-size="29" font-weight="700" text-anchor="middle" fill="#ffffff">Transition</text>
+<text x="431.00" y="682.00" font-size="22" font-weight="400" text-anchor="middle" fill="#c4c4c4">next × state × action</text>
+<text x="687.00" y="289.00" font-size="58" font-weight="700" text-anchor="middle" fill="#ffffff">D</text>
+<rect x="669" y="392" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="669" y="432" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="669" y="472" width="36" height="36" fill="#ff675d" stroke="#141414" stroke-width="1"/>
+<rect x="669" y="512" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<text x="687.00" y="632.00" font-size="29" font-weight="700" text-anchor="middle" fill="#ffffff">Prior</text>
+<text x="687.00" y="682.00" font-size="22" font-weight="400" text-anchor="middle" fill="#c4c4c4">state</text>
+<text x="943.00" y="289.00" font-size="58" font-weight="700" text-anchor="middle" fill="#ffffff">C</text>
+<rect x="925" y="392" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="925" y="432" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<rect x="925" y="472" width="36" height="36" fill="#ff675d" stroke="#141414" stroke-width="1"/>
+<rect x="925" y="512" width="36" height="36" fill="#aaa" stroke="#141414" stroke-width="1"/>
+<text x="943.00" y="632.00" font-size="29" font-weight="700" text-anchor="middle" fill="#ffffff">Utility</text>
+<text x="943.00" y="682.00" font-size="22" font-weight="400" text-anchor="middle" fill="#c4c4c4">outcome</text>
+<path d="M54.00 767.00 L1066.00 767.00" stroke="#444444" fill="none" stroke-width="2" />
+<text x="54.00" y="830.00" font-size="32" font-weight="700" text-anchor="start" fill="#ffffff">The schema carries dimensions, support and value constraints.</text>
+<text x="54.00" y="886.00" font-size="26" font-weight="400" text-anchor="start" fill="#c4c4c4">Schematic arrays. The utility vector can contain negative values.</text>
+</svg>
