@@ -1,5 +1,5 @@
 {
-  "host_baseline": "b848be3c22f900e818ddbfd96e2cc0ae5a1c67a0",
+  "host_baseline": "809017b0f898bab9f84cc89a9f4d62ddff83b400",
   "host_repository": "ActiveInferenceInstitute/pymcp",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -34,7 +34,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/pymcp/blob/a64875475881f0a486bcdc466e48735e58b91569/docs/guides/RUN_GUIDE.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
