@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/pymcp",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "README.md",
+    "pyproject.toml",
+    "CHANGELOG.md",
+    "tests/test_version_metadata.py",
+    "run.sh"
+  ],
+  "rationale": "The package version is part of the public MCP handshake and REST schema and follows their semantic compatibility policy."
+}
