@@ -35,8 +35,7 @@ selection, for example:
 ```
 
 Select this checkout's `src`, use an owned off-checkout temporary/cache root,
-and use the qualified GitVault test runner where repository governance
-requires it. Preserve real stdout/stderr, selected runtime/source identities,
+and run the documented test arm. Preserve real stdout/stderr, selected runtime/source identities,
 case outcomes and child settlement. Do not silently deselect failed cases.
 
 The legacy category organizers and inert `test_template.py` were retired.
