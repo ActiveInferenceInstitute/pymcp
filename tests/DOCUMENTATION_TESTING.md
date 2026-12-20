@@ -12,8 +12,7 @@ algorithm, learning scheme or scientific model.
 
 `./run.sh test-full` is the canonical full suite and `./run.sh test` is its fast
 arm. Use an explicit pytest selection only for a declared focused proof in an
-already prepared environment. Repository governance may require the qualified
-offline GitVault runner even for that selection.
+already prepared environment.
 
 The retired category organizers, unittest-class templates and
 `src/main.py test` entry point are not supported. Required failures stay failures.

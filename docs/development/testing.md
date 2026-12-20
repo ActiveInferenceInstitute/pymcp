@@ -41,8 +41,7 @@ current lint/coverage/GNN pass from earlier results.
 
 Use the existing resolved project interpreter, explicit source selection and
 owned off-checkout temporary/cache roots. Dependency provisioning is a
-separate authorized step. Follow qualified GitVault execution requirements
-where applicable.
+separate authorized step.
 
 Fixtures produce real JSON/images and bounded child processes in isolated
 temporary paths. The legacy category organizers, shared-output arrangement,
