@@ -4,13 +4,14 @@ All notable changes to `pymcp` (package `pymdp-mcp`) are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [2.0.0] - 2026-12-09
+## [2.0.0] - Unreleased
 
 ### Breaking changes — import package renamed to `pymdp_mcp`
 
-- The wheel now ships `src/pymdp_mcp` as the import package `pymdp_mcp`.
-  `src/mcp` and the top-level `mcp` import name are gone, with no compatibility
-  shim: a shim named `mcp` would itself shadow the official MCP Python SDK.
+- On 2026-12-09, [#46](https://github.com/ActiveInferenceInstitute/pymcp/pull/46)
+  changed the wheel target from `src/mcp` to `src/pymdp_mcp`. There is no
+  compatibility shim because a package named `mcp` would shadow the official
+  MCP Python SDK.
 - Migration: `from mcp.<module> import ...` becomes
   `from pymdp_mcp.<module> import ...`; the direct uvicorn target is
   `pymdp_mcp.server.app:create_app --factory`. No runtime behavior changed.

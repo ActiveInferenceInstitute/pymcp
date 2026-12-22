@@ -4,9 +4,10 @@
 
 Python >=3.12 and the resolved project dependencies are required.
 `inferactively-pymdp>=1.0.5` is declared and locked at 1.0.5; do not install
-another backend independently of the lock. Since 2.0.0 the import package is
+another backend independently of the lock. On `main`, the import package is
 `pymdp_mcp`; there is no top-level `mcp` shim, so the official `mcp` SDK can
 be installed in the same environment without shadowing this project.
+For `v1.0.3`, see the [tagged install](../../README.md#installation).
 
 When dependency provisioning is authorized, the existing setup arm uses
 `./run.sh setup` and the frozen lock. Provisioning is separate from starting an
