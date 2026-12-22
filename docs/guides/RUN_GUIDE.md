@@ -3,8 +3,8 @@
 One entry point, one command per arm: `./run.sh <arm>`. Every arm is a single
 command, and that exact command is what `.github/workflows/ci.yml` runs. No gate
 command is spelled out a second time in YAML, in this page, or in a script.
-The 2.0.0 import-package rename (`mcp` → `pymdp_mcp`) changes no arm: the gate
-scripts and the tests import `pymdp_mcp`.
+The import rename on `main` (`mcp` → `pymdp_mcp`) leaves the arms unchanged.
+The gate scripts and tests import `pymdp_mcp`.
 
 ## Arms
 
