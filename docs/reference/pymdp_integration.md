@@ -2,8 +2,8 @@
 
 The ordinary `inferactively-pymdp` dependency is declared as `>=1.0.5` and
 locked at 1.0.5. No vendored PyMDP or replacement scientific engine is used.
-Do not upgrade it independently of the reviewed lock. This project imports as
-`pymdp_mcp` (since 2.0.0), so the official `mcp` SDK can be installed in the
+Do not upgrade it independently of the reviewed lock. On `main`, this project
+imports as `pymdp_mcp`, so the official `mcp` SDK can be installed in the
 same environment without either package shadowing the other.
 
 ## Native boundary
