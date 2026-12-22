@@ -502,8 +502,7 @@ class PyMDPInterface:
                    "environment": self.get_environment(env_id), "log_keys": log_keys}
         if save_history:
             self.simulation_history[simulation_id] = history
-            while len(self.simulation_history) > self.limits.max_runs:
-                self.simulation_history.popitem(last=False)
+            self._evict_history()
         return {"id": simulation_id, "simulation_id": simulation_id, "agent_id": agent_id,
                 "env_id": env_id, "timesteps": copy.deepcopy(timesteps),
                 "free_energy_trace": copy.deepcopy(history["free_energy_trace"]),
@@ -536,6 +535,26 @@ class PyMDPInterface:
         return {"simulations": [
             {"id": run, "simulation_id": run, "agent_id": h["agent_id"], "env_id": h["env_id"],
              "num_steps": h["num_steps"]} for run, h in self.simulation_history.items()]}
+
+    def _evict_history(self) -> None:
+        """Trim the shared run history without dropping a session's runs.
+
+        A session reads its runs through ``simulation_ids``, so evicting one
+        would leave the id advertised but unresolvable and wedge the session.
+        Session runs stay until the session itself is gone; the per-session
+        ``max_runs`` budget still caps how many it can hold.
+        """
+        referenced = {
+            run for session in self.sessions.values() for run in session["simulation_ids"]
+        }
+        while len(self.simulation_history) > self.limits.max_runs:
+            victim = next(
+                (run for run in self.simulation_history if run not in referenced),
+                None,
+            )
+            if victim is None:
+                break
+            self.simulation_history.pop(victim)
 
     @public
     def get_simulation(self, simulation_id: str) -> dict:
