@@ -34,6 +34,11 @@ this is not complete or automatically equivalent access to every PyMDP API.
 
 ## Status
 
+The quickstart and server commands below use **2.0.0 (unreleased)** from
+`main`. The latest GitHub release,
+[`v1.0.3`](https://github.com/ActiveInferenceInstitute/pymcp/releases/tag/v1.0.3),
+uses `mcp` where `main` uses `pymdp_mcp`. See [Installation](#installation).
+
 The native contract targets the declared `inferactively-pymdp>=1.0.5`,
 locked at 1.0.5. MCP (SSE/stdio), REST and direct clients share an explicit
 registry, not cross-process state. Source qualification exercises native
@@ -106,7 +111,25 @@ Transport envelopes differ; each instance owns independent in-memory state.
 
 ## Installation
 
-When dependency provisioning is authorized, use the committed frozen lock:
+When dependency provisioning is authorized, choose one source for `pymdp-mcp`.
+
+### Tagged release (`v1.0.3`)
+
+Install directly from the Git tag in a separate Python 3.12 virtual environment.
+Keep the official MCP Python SDK out of that environment because both packages
+use the name `mcp`.
+
+```bash
+uv pip install "git+https://github.com/ActiveInferenceInstitute/pymcp.git@v1.0.3"
+```
+
+The tag predates `run.sh` and its lockfile describes another project.
+Use `from mcp.utils import PyMDPInterface` with the
+[tagged quickstart](https://github.com/ActiveInferenceInstitute/pymcp/blob/v1.0.3/README.md#quickstart-interface-directly).
+
+### Development (`main`, 2.0.0 unreleased)
+
+From the root of a `main` checkout, install the project with its frozen lock.
 
 ```bash
 ./run.sh setup
@@ -114,11 +137,9 @@ When dependency provisioning is authorized, use the committed frozen lock:
 
 `inferactively-pymdp` is already declared; do not independently upgrade it.
 
-> **2.0.0 — import package renamed.** The distribution `pymdp-mcp` now ships
-> the import package `pymdp_mcp`, not `mcp`. Replace `from mcp…` with
-> `from pymdp_mcp…`. There is no compatibility shim: a top-level `mcp` package
-> would shadow the official Model Context Protocol SDK, so both can now be
-> installed in one environment. See the [changelog](CHANGELOG.md).
+Use `from pymdp_mcp.utils import PyMDPInterface` as shown below. When migrating
+PyMCP imports, replace `mcp` with `pymdp_mcp`. There is no compatibility shim,
+so `mcp` remains available to the official SDK. See the [changelog](CHANGELOG.md).
 
 For an existing prepared environment, launch its interpreter directly with
 this checkout's `src` selected. Docker provisions uv 0.13.8 and a frozen,
