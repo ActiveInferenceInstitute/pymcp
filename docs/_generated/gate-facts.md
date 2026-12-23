@@ -18,7 +18,7 @@ Recorded `2026-12-07T04:00:14Z` at commit `a879a9f` on Linux x86_64 with uv 0.13
 
 ## Test suite
 
-`pytest tests/` collects **196** tests across 11 files; **0** are marked `slow` and are the only tests `./run.sh test` deselects.
+`pytest tests/` collects **201** tests across 13 files; **0** are marked `slow` and are the only tests `./run.sh test` deselects.
 
 | File | Collected | Slow-marked |
 | --- | --- | --- |
@@ -31,5 +31,7 @@ Recorded `2026-12-07T04:00:14Z` at commit `a879a9f` on Linux x86_64 with uv 0.13
 | `tests/test_gnn_conformance.py` | 22 | 0 |
 | `tests/test_mcp_full.py` | 5 | 0 |
 | `tests/test_mcp_tools.py` | 15 | 0 |
+| `tests/test_package_namespace.py` | 4 | 0 |
 | `tests/test_pymdp_interface.py` | 35 | 0 |
+| `tests/test_session_retention.py` | 1 | 0 |
 | `tests/test_version_metadata.py` | 3 | 0 |
