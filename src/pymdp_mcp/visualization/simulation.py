@@ -82,17 +82,6 @@ def plot_policies(ax, policy_data, action_data=None):
     ax.set(title="Full policy posterior", xlabel="Stored transition index", ylabel="Policy")
 
 
-def plot_actions(ax, action_data):
-    values = _matrix(action_data)
-    for row in action_data:
-        for action in row:
-            integer(action, "action")
-    for factor in range(values.shape[1]):
-        ax.step(range(len(values)), values[:, factor], where="post", label=f"Control {factor}")
-    ax.set(title="Selected actions (not policy identities)", xlabel="Stored transition index", ylabel="Action")
-    ax.legend()
-
-
 def visualize_simulation(simulation_history, output_file, include_beliefs=True, include_policies=True, *, policy=None):
     """Render the primary figure only; core owns its complete companion manifest."""
     if type(include_beliefs) is not bool or type(include_policies) is not bool:
