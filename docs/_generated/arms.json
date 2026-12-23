@@ -37,7 +37,8 @@
   "recorded": "2026-12-07T04:00:14Z",
   "schema": "pymcp-gate-facts/v1",
   "tests": {
-    "collected": 196,
+    "collected": 201,
+    "slow": 0,
     "files": {
       "tests/test_additional_functions.py": {
         "collected": 20,
@@ -75,16 +76,23 @@
         "collected": 15,
         "slow": 0
       },
+      "tests/test_package_namespace.py": {
+        "collected": 4,
+        "slow": 0
+      },
       "tests/test_pymdp_interface.py": {
         "collected": 35,
+        "slow": 0
+      },
+      "tests/test_session_retention.py": {
+        "collected": 1,
         "slow": 0
       },
       "tests/test_version_metadata.py": {
         "collected": 3,
         "slow": 0
       }
-    },
-    "slow": 0
+    }
   },
   "uv": "uv 0.13.12 (093e301bd 2026-12-01 x86_64-unknown-linux-gnu)"
 }
