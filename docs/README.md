@@ -65,7 +65,7 @@ One entry point, no remembered command lines:
 
 ```bash
 ./run.sh setup      # install the committed lock (Python 3.12)
-./run.sh test       # fast arm: suite minus the eight `slow` tests
+./run.sh test       # loop arm: the suite (no `slow`-marked tests today)
 ./run.sh all        # lint, full suite, docs, pinned GNN conformance
 ```
 

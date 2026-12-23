@@ -5,6 +5,10 @@ RUN pip install --no-cache-dir uv==0.13.8
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 RUN uv sync --frozen --no-dev --no-editable --python /usr/local/bin/python
+RUN useradd --create-home --uid 10001 appuser \
+    && mkdir -p /app/output \
+    && chown -R appuser /app
+USER appuser
 
 ENV TRANSPORT=stdio \
     HOST=127.0.0.1 \

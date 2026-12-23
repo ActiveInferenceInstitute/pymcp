@@ -32,11 +32,9 @@ files it is judging.
 ## The fast arm
 
 `test` is the loop arm, not a different suite: `pyproject.toml` declares one
-marker, `slow`, applied to the eight tests that run a full PyMDP simulation or
-visualization pass. `pytest --durations` attributes most of the suite's call
-time to those eight; the collected and slow-marked counts are generated into
-[`_generated/gate-facts.md`](../_generated/gate-facts.md). `test-full` runs them;
-CI runs `test-full`.
+marker, `slow`, which no test currently carries, so `test` and `test-full`
+select the same suite. The collected and slow-marked counts are generated into
+[`_generated/gate-facts.md`](../_generated/gate-facts.md). CI runs `test-full`.
 
 Generated counts and per-arm wall times live in
 [`_generated/gate-facts.md`](../_generated/gate-facts.md), produced by
