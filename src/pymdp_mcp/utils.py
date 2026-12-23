@@ -705,6 +705,3 @@ class PyMDPInterface:
                 "prior": prior.tolist(), "evidence": math.exp(log_evidence),
                 "log_evidence": log_evidence}
 
-
-def get_pymdp_interface():
-    return PyMDPInterface()
