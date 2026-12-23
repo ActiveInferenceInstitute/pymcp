@@ -64,9 +64,9 @@ def test_counts() -> dict:
     per_file: dict[str, int] = {}
     for line in collected.stdout.splitlines():
         if "::" in line:
-            per_file[line.split("::", 1)[0]] = per_file.get(
-                line.split("::", 1)[0], 0
-            ) + 1
+            per_file[line.split("::", 1)[0]] = (
+                per_file.get(line.split("::", 1)[0], 0) + 1
+            )
     slow_per_file: dict[str, int] = {}
     for line in slow.stdout.splitlines():
         if "::" in line:
@@ -183,7 +183,16 @@ def check() -> int:
             file=sys.stderr,
         )
         return 1
-    expected = render(json.loads(RECEIPT.read_text(encoding="utf-8")))
+    receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))
+    live = test_counts()
+    if live != receipt.get("tests"):
+        print(
+            "docs/_generated/arms.json test counts are stale; re-record with "
+            "`uv run --frozen python scripts/gate_facts.py --record`",
+            file=sys.stderr,
+        )
+        return 1
+    expected = render(receipt)
     actual = FACTS.read_text() if FACTS.exists() else ""
     if expected != actual:
         print(
