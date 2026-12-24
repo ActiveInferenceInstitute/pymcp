@@ -9,9 +9,13 @@ from contextlib import asynccontextmanager
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import numpy as np
 import pytest
+from pymdp.agent import Agent
 
 from pymdp_mcp.api import ToolRegistry
+from pymdp_mcp.belief_dynamics import extract_belief_history
+from pymdp_mcp.server.app import create_app
 from pymdp_mcp.server.fastmcp import FastMCP, ProtocolSession
 from pymdp_mcp.utils import PyMDPInterface
 from tests.contract_support import (
@@ -19,6 +23,7 @@ from tests.contract_support import (
     INITIALIZED,
     ROOT,
     SSEConnection,
+    asgi_request,
     document,
 )
 
@@ -175,8 +180,131 @@ def test_sse_bodyless_channels_are_correlated_once_and_cleaned_on_disconnect():
     asyncio.run(scenario())
 
 
+@pytest.mark.parametrize("transport", ["direct-core", "rest-asgi", "mcp-sse-asgi"])
+def test_asymmetric_posterior_trajectory_and_session_isolation(transport, tmp_path):
+    # Hidden-state order is [upper, lower]; A rows are outcomes by modality,
+    # and B indexes [destination, source, action]. Action 0 moves up.
+    model = {
+        "A": [[[0.83, 0.24], [0.17, 0.76]], [[0.67, 0.42], [0.33, 0.58]]],
+        "B": [[[[0.71], [0.19]], [[0.29], [0.81]]]],
+        "C": [[0, 0], [0, 0]],
+        "D": [[0.68, 0.32]],
+        "inference_algo": "fpi",
+        "num_iter": 16,
+    }
+    # Position and reward indices differ so swapping modalities changes the posterior.
+    observations = [[1, 0], [0, 1], [0, 1]]
+    native = Agent(
+        **{key: [np.asarray(value, dtype=float)[None] for value in model[key]]
+           for key in ("A", "B", "C", "D")},
+        A_dependencies=[[0], [0]], B_dependencies=[[0]], num_controls=[1],
+        categorical_obs=True, inference_algo="fpi", num_iter=16,
+    )
+    transition = np.asarray(model["B"][0])[:, :, 0]
+    one_hot = np.eye(2)
+    prior = np.asarray(model["D"][0])
+    expected = []
+    for position, reward in observations:
+        qs = native.infer_states([one_hot[[position]], one_hot[[reward]]], [prior[None]])
+        posterior = np.asarray(qs[0]).reshape(2)
+        expected.append(posterior)
+        prior = transition @ posterior
+
+    async def exercise(call):
+        async def create_session(name):
+            env_id = f"{name}-grid"
+            await call("create_grid_world_env", name=env_id, grid_size=[2, 1],
+                       reward_positions=[[0, 0]], start_position=[1, 0],
+                       reset_mode="configured", terminate_on_reward=False)
+            await call("create_session", session_id=name, agent_id=name, env_id=env_id)
+
+        def assert_trace(history, count):
+            assert [row["observation"] for row in history["timesteps"]] == observations[:count]
+            beliefs, _, _ = extract_belief_history(history)
+            np.testing.assert_allclose(beliefs, np.asarray(expected[:count])[:, None, :],
+                                       rtol=0, atol=1e-6)
+
+        await call("create_agent", name="first", generative_model=model)
+        await create_session("first")
+        first = await call("run_session", session_id="first", num_steps=3)
+        stored = await call("get_session_history", session_id="first")
+        assert stored["simulation_ids"] == [first["simulation_id"]]
+        assert_trace(first["history"], 3)
+        assert_trace(stored, 3)
+
+        bad_model = copy.deepcopy(model)
+        bad_model["A"][0][0][0] = 0.5  # Valid tensor shape, but one column loses mass.
+        await call("create_agent", name="fresh", generative_model=bad_model,
+                   error="invalid_argument")
+        await call("get_agent", agent_id="fresh", error="not_found")
+        assert await call("get_session_history", session_id="first") == stored
+
+        await call("create_agent", name="fresh", generative_model=model)
+        await create_session("fresh")
+        empty = await call("get_session_history", session_id="fresh")
+        assert empty["num_steps"] == 0 and empty["timesteps"] == empty["simulation_ids"] == []
+        fresh = await call("run_session", session_id="fresh", num_steps=1)
+        assert fresh["simulation_id"] != first["simulation_id"]
+        assert_trace(await call("get_session_history", session_id="fresh"), 1)
+        assert await call("get_session_history", session_id="first") == stored
+
+    def checked(result, error):
+        assert result.get("error_code") == error, result
+        assert ("error" in result) == (error is not None), result
+        return result
+
+    async def scenario():
+        if transport == "direct-core":
+            interface = PyMDPInterface(output_root=tmp_path)
+
+            async def call_direct(tool, *, error=None, **arguments):
+                return checked(getattr(interface, tool)(**arguments), error)
+
+            await exercise(call_direct)
+        elif transport == "rest-asgi":
+            app = create_app(interface=PyMDPInterface(), output_root=tmp_path)
+
+            async def call_rest(tool, *, error=None, **arguments):
+                status, body = document(await asgi_request(
+                    app, "POST", f"/tools/{tool}", {"params": arguments}))
+                assert status == {None: 200, "invalid_argument": 422, "not_found": 404}[error], body
+                if error is None:
+                    assert set(body) == {"result"}, body
+                    return checked(body["result"], error)
+                assert body["error"]["code"] == error, body
+
+            await exercise(call_rest)
+        else:
+            server, _ = make_server()
+            app = server.create_sse_app()
+            async with app.router.lifespan_context(app):
+                channel = await SSEConnection(app).open()
+
+                async def exchange(frame):
+                    status, _, body = await channel.post(frame)
+                    assert status == 202 and body == b""
+                    if "id" in frame:
+                        reply = await channel.response()
+                        assert reply["id"] == frame["id"] and "error" not in reply, reply
+                        return reply["result"]
+
+                async def call_sse(tool, *, error=None, **arguments):
+                    result = await exchange(request(2, "tools/call", {
+                        "name": tool, "arguments": arguments}))
+                    assert result["isError"] is (error is not None), result
+                    return checked(json.loads(result["content"][0]["text"]), error)
+
+                try:
+                    assert (await exchange(INITIALIZE))["protocolVersion"] == "2025-03-26"
+                    await exchange(INITIALIZED)
+                    await exercise(call_sse)
+                finally:
+                    await channel.close()
+
+    asyncio.run(scenario())
+
+
 def test_sse_budgets_reject_before_dispatch_and_release_on_disconnect():
-    from tests.contract_support import asgi_request
     async def scenario():
         server, _ = make_server(max_channels=1, max_message_bytes=256, max_pending_responses=2)
         app = server.create_sse_app()
