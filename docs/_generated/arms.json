@@ -37,8 +37,7 @@
   "recorded": "2026-12-07T04:00:14Z",
   "schema": "pymcp-gate-facts/v1",
   "tests": {
-    "collected": 201,
-    "slow": 0,
+    "collected": 205,
     "files": {
       "tests/test_additional_functions.py": {
         "collected": 20,
@@ -54,6 +53,10 @@
       },
       "tests/test_core_contracts.py": {
         "collected": 16,
+        "slow": 0
+      },
+      "tests/test_entry_points.py": {
+        "collected": 4,
         "slow": 0
       },
       "tests/test_environment_contract.py": {
@@ -92,7 +95,8 @@
         "collected": 3,
         "slow": 0
       }
-    }
+    },
+    "slow": 0
   },
   "uv": "uv 0.13.12 (093e301bd 2026-12-01 x86_64-unknown-linux-gnu)"
 }

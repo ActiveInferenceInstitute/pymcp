@@ -50,6 +50,25 @@ There is no eager `pymdp_mcp.server.app:app`. Reload and multiple workers are no
 supported because registries are process-local. The retired
 `scripts/start_mcp_server.py` is not an entry point.
 
+### Migration from retired entry points
+
+The legacy standalone REST server `scripts/start_mcp_server.py` (and the old
+`scripts/pymcp_examples.py` runner) has been removed. Replace it as follows:
+
+| Retired | Use instead |
+| --- | --- |
+| `python scripts/start_mcp_server.py ...` | `python scripts/start_fastapi_server.py --host 127.0.0.1 --port 8080 --output-dir <dir>` |
+| `uvicorn mcp.server.app:app` or an imported eager `app` | `uvicorn pymdp_mcp.server.app:create_app --factory --workers 1 --host 127.0.0.1` (or the launcher above) |
+| `import mcp...` / old 1.x module paths | `import pymdp_mcp...` (there is no `mcp` compatibility shim) |
+| Automatic remote-to-direct client fallback | Explicit `DirectMCPClient` from `pymdp_mcp.client` |
+
+The two retained server entry points are the bundled MCP server
+(`src/main.py` with `src/pymdp_mcp/server/fastmcp.py`) and the FastAPI REST
+server (`src/pymdp_mcp/server/app.py`, launched by
+`scripts/start_fastapi_server.py`). Both dispatch through the same
+`PyMDPInterface` and explicit registry; they remain separate transport
+envelopes with independent process-local state.
+
 ## Configuration and exposure
 
 | Setting | Contract |

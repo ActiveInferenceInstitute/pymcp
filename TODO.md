@@ -171,20 +171,19 @@ an owner decision. No current lint, full gate or image pass is inferred here.
   No secrets, no scanners. See [`docs/guides/RUN_GUIDE.md`](docs/guides/RUN_GUIDE.md).
   Files: `.github/workflows/ci.yml`, `run.sh`. Commits `8fcd8bf` (CI),
   `3580827` (GNN), plus the 2026-11-12 gate pass.
-- [ ] **OPEN — Server consolidation (legacy MAJOR-4 part 2), revised after the
-  2026-11-02 role review.** The three entry points serve distinct roles (see
-  the completed item above), so the remaining work is narrower than "unify
-  three servers": either retire the legacy `scripts/start_mcp_server.py` (and
-  rewire the example scripts that call it) or move the bundled FastMCP layer
-  onto the official `mcp` SDK. The earlier description of the script as a
-  "1412-line near-duplicate of app.py" was wrong — measured identical-line
-  similarity between `scripts/start_mcp_server.py` and `src/mcp/server/app.py`
-  is ≈ 2.7 %, and the script has its own endpoints and example wiring.
-  Deferred: code refactor, out of scope for a dependency/tooling pass.
-  Owner: Daniel Ari Friedman (maintainer). Blocked only on choosing between
-  retiring the script and migrating to the official `mcp` SDK; no external
-  dependency blocks it. Files: `src/main.py`, `src/mcp/server/*`,
-  `scripts/start_mcp_server.py`.
+- [x] ✓ **Server consolidation (legacy MAJOR-4 part 2) — resolved 2026-12-25
+  (#67).** The legacy standalone REST server `scripts/start_mcp_server.py` is
+  retired and deleted, and the example runners launch the canonical REST
+  entry point `scripts/start_fastapi_server.py` (the `pymdp_mcp.server.app`
+  factory). Two supported transport entry points remain, both thin layers over
+  `PyMDPInterface` and the explicit registry: the bundled MCP server
+  `src/main.py` + `src/pymdp_mcp/server/fastmcp.py` and the REST server
+  `src/pymdp_mcp/server/app.py` (`create_app --factory --workers 1`). The
+  migration note is in `docs/guides/setup.md` and `tests/test_entry_points.py`
+  guards against reintroducing the retired launcher. (The earlier role review
+  text above is retained as history; its `src/mcp/*` and
+  `scripts/start_mcp_server.py` paths predate the 2.0.0 `pymdp_mcp` rename and
+  retirement.)
 - [ ] **OPEN — Resource caps (legacy MAJOR-6 part 2).**
   `define_generative_model`, `create_gridworld_agent`, and `run_simulation`
   accept unbounded dimensions/grid/step-counts from JSON input → potential OOM

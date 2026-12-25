@@ -16,6 +16,14 @@ explicit registry, resource bounds and retired entry points are documented in
 belong to [the generated facts](docs/_generated/gate-facts.md); focused parent
 proof does not regenerate them or qualify an installed image/release.
 
+> **Post-snapshot resolution (#67):** the legacy standalone REST script
+> `scripts/start_mcp_server.py` listed under "Known open items" below has since
+> been retired and deleted; the examples now use
+> `scripts/start_fastapi_server.py`. Only the two documented transport entry
+> points remain (bundled MCP at `src/main.py` and REST via
+> `pymdp_mcp.server.app:create_app`); see the migration note in
+> [setup](docs/guides/setup.md#migration-from-retired-entry-points).
+
 
 ## Overview
 

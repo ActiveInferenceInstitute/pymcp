@@ -18,7 +18,7 @@ Recorded `2026-12-07T04:00:14Z` at commit `a879a9f` on Linux x86_64 with uv 0.13
 
 ## Test suite
 
-`pytest tests/` collects **201** tests across 13 files; **0** are marked `slow` and are the only tests `./run.sh test` deselects.
+`pytest tests/` collects **205** tests across 14 files; **0** are marked `slow` and are the only tests `./run.sh test` deselects.
 
 | File | Collected | Slow-marked |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ Recorded `2026-12-07T04:00:14Z` at commit `a879a9f` on Linux x86_64 with uv 0.13
 | `tests/test_agent_visualization.py` | 26 | 0 |
 | `tests/test_belief_dynamics.py` | 10 | 0 |
 | `tests/test_core_contracts.py` | 16 | 0 |
+| `tests/test_entry_points.py` | 4 | 0 |
 | `tests/test_environment_contract.py` | 32 | 0 |
 | `tests/test_example_processes.py` | 12 | 0 |
 | `tests/test_gnn_conformance.py` | 22 | 0 |
