@@ -58,7 +58,7 @@ jobs:
         run: ./run.sh test-full
 
   # Pin: .github/gnn-pin.json (schema gnn-importer-pin/v1, v6.0.0,
-  # 574a43ed25670d52e1e6c0a8418ab25cb2f47041). What the job parses:
+  # fe5f9cc0d717e71e3855e0029843da4cc98ef3d4). What the job parses:
   # .github/GNN.md. `./run.sh gnn` uses the published bootstrap to verify the
   # pinned parser before running the shared reader and type checker.
   gnn-conformance:
