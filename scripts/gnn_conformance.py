@@ -57,13 +57,17 @@ READER_OPTIONS = {
     "pointer_job": JOB_KEY,
 }
 RELEASE_TAG = "v6.0.0"
-RELEASE_REVISION = "574a43ed25670d52e1e6c0a8418ab25cb2f47041"
-RELEASE_ASSETS = (
-    "https://raw.githubusercontent.com/ActiveInferenceInstitute/"
-    "Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28"
+RELEASE_REVISION = "fe5f9cc0d717e71e3855e0029843da4cc98ef3d4"
+_RAW = "https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation"
+BOOTSTRAP_URL = f"{_RAW}/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py"
+# GNN's history was rewritten on 24 December 2026. This manifest lists the
+# released file digests and names the commit that the tag has now.
+MANIFEST_URL = (
+    f"{_RAW}/56024aa2ba7a07864eb9c985df2d23dc1914392d"
+    "/interop/v6.0.0-fe5f9cc0-source-manifest.json"
 )
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
-MANIFEST_SHA256 = "2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03"
+MANIFEST_SHA256 = "1b11d90e06f1580e8a99b276fd5861ddb5b3c73d80bdd4352d2f3543ec5335b7"
 
 
 def log(message: str) -> None:
@@ -244,14 +248,15 @@ def ensure_parser(repo_root: Path, revision: str) -> Path:
     return python
 
 
-def release_asset(directory: Path, name: str, override: str) -> Path:
+def release_asset(directory: Path, url: str, override: str) -> Path:
     """Use the published asset or an operator-supplied file with the same bytes."""
     if supplied := os.environ.get(override):
         return Path(supplied).resolve()
 
+    name = url.rsplit("/", 1)[-1]
     path = directory / name
     try:
-        with urlopen(f"{RELEASE_ASSETS}/{name}", timeout=30) as response:
+        with urlopen(url, timeout=30) as response:
             path.write_bytes(response.read(1024 * 1024))
     except OSError as exc:
         raise ConformanceError(f"cannot obtain the released {name}: {exc}") from exc
@@ -371,10 +376,8 @@ def main(argv: list[str]) -> int:
     python = ensure_parser(REPO_ROOT, revision)
     with tempfile.TemporaryDirectory(prefix="pymcp-gnn-release-") as temporary:
         directory = Path(temporary)
-        bootstrap = release_asset(directory, "gnn_bootstrap.py", "PYMCP_GNN_BOOTSTRAP")
-        manifest = release_asset(
-            directory, f"{RELEASE_TAG}-source-manifest.json", "PYMCP_GNN_MANIFEST"
-        )
+        bootstrap = release_asset(directory, BOOTSTRAP_URL, "PYMCP_GNN_BOOTSTRAP")
+        manifest = release_asset(directory, MANIFEST_URL, "PYMCP_GNN_MANIFEST")
         return subprocess.run(
             [
                 str(python),

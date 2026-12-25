@@ -7,7 +7,7 @@
 It reads `.github/gnn-pin.json`, the canonical pin file (schema
 `gnn-importer-pin/v1`), which pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
-(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`, recorded 2026-12-03). The script
+(`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`, recorded 2026-12-03). The script
 materializes that exact revision into an isolated `.gnn-venv/`, reused only when
 the installed parser's recorded git commit (`direct_url.json` →
 `vcs_info.commit_id`) equals the pin revision, so a same-version pin change
