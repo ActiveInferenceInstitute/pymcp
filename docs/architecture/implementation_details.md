@@ -62,7 +62,7 @@ See [setup](../guides/setup.md) and [example commands](../../scripts/README.md).
 Trusted launch configuration bounds model elements, policy combinations,
 steps, entities, retained runs/logs, protocol traffic and animation frames.
 These are admission limits, not measured memory/performance promises.
-Docker provisions uv 0.13.8, a frozen no-dev/non-editable environment and
+Docker provisions uv 0.13.6, a frozen no-dev/non-editable environment and
 starts the installed interpreter directly. Source tests do not certify an
 image build or installed-artifact runtime.
 

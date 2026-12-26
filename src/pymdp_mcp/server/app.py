@@ -13,6 +13,7 @@ from .. import __version__
 from ..api import InvalidArguments, ToolRegistry, UnknownTool
 from ..outputs import OutputPolicy
 from ..utils import PyMDPInterface
+from .security import LoopbackBoundary
 
 
 def create_app(interface=None, output_root=None, instance_id=None):
@@ -31,6 +32,10 @@ def create_app(interface=None, output_root=None, instance_id=None):
     # Browser CORS configuration is not authentication.
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False,
                        allow_methods=["GET", "POST"], allow_headers=["Content-Type", "Authorization"])
+    server_host = os.environ.get("HOST", "127.0.0.1")
+    app.add_middleware(
+        LoopbackBoundary, host=server_host, json_paths=None, nested=True
+    )
 
     @app.exception_handler(HTTPException)
     async def http_error(request, error):

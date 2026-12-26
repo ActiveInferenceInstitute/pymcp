@@ -1,16 +1,18 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
 name = "pymdp-mcp"
-version = "2.0.0"
+version = "2.0.0.dev0"
 authors = [
   { name = "Active Inference Institute" },
 ]
 description = "Model Context Protocol (MCP) and REST interface for PyMDP active inference"
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -38,6 +40,10 @@ dev = ["pytest", "ruff"]
 [tool.hatch.build.targets.wheel]
 packages = ["src/pymdp_mcp"]
 
+[tool.uv]
+# Wider install compatibility floor; run.sh enforces the exact tested release.
+required-version = ">=0.13.6"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = "test_*.py"
@@ -45,8 +51,27 @@ markers = [
     "slow: runs a full PyMDP simulation or visualization and dominates suite wall time; deselected by `./run.sh test`",
 ]
 filterwarnings = [
-    "ignore::DeprecationWarning",
-    "ignore::UserWarning"
+    # First-party warnings (shipped package and tests) are failures.
+    'error::Warning:^pymdp_mcp(\..*)?$',
+    'error::Warning:^tests(\..*)?$',
+    # Known third-party deprecation sites from the resolved dependency set.
+    # Unlisted modules keep their default visibility instead of being muted.
+    'ignore::DeprecationWarning:^pymdp(\..*)?$',
+    'ignore::DeprecationWarning:^jax(\..*)?$',
+    'ignore::DeprecationWarning:^jaxlib(\..*)?$',
+    'ignore::DeprecationWarning:^equinox(\..*)?$',
+    'ignore::DeprecationWarning:^numpy(\..*)?$',
+    'ignore::DeprecationWarning:^matplotlib(\..*)?$',
+    'ignore::DeprecationWarning:^PIL(\..*)?$',
+    'ignore::DeprecationWarning:^pydantic(\..*)?$',
+    'ignore::DeprecationWarning:^fastapi(\..*)?$',
+    'ignore::DeprecationWarning:^starlette(\..*)?$',
+    'ignore::DeprecationWarning:^aiohttp(\..*)?$',
+    'ignore::DeprecationWarning:^uvicorn(\..*)?$',
+    'ignore::UserWarning:^pymdp(\..*)?$',
+    'ignore::UserWarning:^jax(\..*)?$',
+    'ignore::UserWarning:^numpy(\..*)?$',
+    'ignore::UserWarning:^matplotlib(\..*)?$'
 ]
 
 [tool.ruff]

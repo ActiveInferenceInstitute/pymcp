@@ -19,6 +19,7 @@ from tests.contract_support import (
     INITIALIZED,
     ROOT,
     SSEConnection,
+    asgi_request,
     document,
 )
 
@@ -176,7 +177,6 @@ def test_sse_bodyless_channels_are_correlated_once_and_cleaned_on_disconnect():
 
 
 def test_sse_budgets_reject_before_dispatch_and_release_on_disconnect():
-    from tests.contract_support import asgi_request
     async def scenario():
         server, _ = make_server(max_channels=1, max_message_bytes=256, max_pending_responses=2)
         app = server.create_sse_app()
@@ -204,4 +204,32 @@ def test_sse_budgets_reject_before_dispatch_and_release_on_disconnect():
                 await connection.close()
             replacement = await SSEConnection(app).open()
             await replacement.close()
+    asyncio.run(scenario())
+
+
+def test_sse_rejects_rebound_hosts_cross_origins_and_non_json_posts():
+    async def scenario():
+        server, _ = make_server()
+        app = server.create_sse_app()
+        async with app.router.lifespan_context(app):
+            connection = await SSEConnection(app).open()
+            try:
+                for headers in ({"Host": ""}, {"Host": "evil.example:8050"},
+                                {"Origin": "http://evil.example"}):
+                    status, _, _ = await asgi_request(app, "GET", "/sse", headers=headers)
+                    assert status == 403
+                status, _, _ = await asgi_request(
+                    app, "POST", "/messages", INITIALIZE,
+                    query={"session_id": connection.identity},
+                    headers={"Content-Type": "text/plain"})
+                assert status == 415
+                status, _, body = await asgi_request(
+                    app, "POST", "/messages", INITIALIZE,
+                    query={"session_id": connection.identity},
+                    headers={"Origin": "http://localhost:8050",
+                             "Content-Type": "application/json; charset=utf-8"})
+                assert status == 202 and body == b""
+                assert (await connection.response())["id"] == 1
+            finally:
+                await connection.close()
     asyncio.run(scenario())

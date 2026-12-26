@@ -50,9 +50,12 @@ def rectangular(**settings):
 
 def http_scope(method, path, query=None, body=b"", headers=None):
     values = [(b"content-length", str(len(body)).encode())]
-    if body:
+    headers = dict(headers or {})
+    if body and not any(key.lower() == "content-type" for key in headers):
         values.append((b"content-type", b"application/json"))
-    values.extend((key.lower().encode(), value.encode()) for key, value in (headers or {}).items())
+    if not any(key.lower() == "host" for key in headers):
+        headers["Host"] = "localhost:8080"
+    values.extend((key.lower().encode(), value.encode()) for key, value in headers.items())
     return {"type": "http", "asgi": {"version": "3.0", "spec_version": "2.3"},
             "http_version": "1.1", "method": method, "scheme": "http", "root_path": "",
             "path": path, "raw_path": path.encode(), "query_string": urlencode(query or {}).encode(),

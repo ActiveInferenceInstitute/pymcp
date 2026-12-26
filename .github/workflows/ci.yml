@@ -14,8 +14,8 @@ concurrency:
 permissions:
   contents: read
 
-# Hosted GitHub Actions is currently unavailable for the organization, so this
-# workflow does not run; the evidence for a change is `./run.sh all` run locally
+# While this workflow is disabled, run `./run.sh all` locally and record
+# the receipt in the PR body with .github/pull_request_template.md
 # (docs/guides/RUN_GUIDE.md). The jobs are kept in step with run.sh.
 #
 # Every gate command below is `./run.sh <arm>`, the same entry point a developer
@@ -44,6 +44,7 @@ jobs:
         uses: ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448
         with:
           python-version: "3.12"
+          uv-version: "0.13.6"
 
       - name: Install the frozen environment
         run: ./run.sh setup
@@ -72,6 +73,7 @@ jobs:
         uses: ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448
         with:
           python-version: "3.12"
+          uv-version: "0.13.6"
 
       - name: Pinned GNN conformance
         run: ./run.sh gnn

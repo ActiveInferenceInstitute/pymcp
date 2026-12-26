@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from .. import __version__
 from ..api import InvalidArguments, Tool, UnknownTool
 from ..utils import NumpyEncoder
+from .security import LoopbackBoundary
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8050
@@ -232,6 +233,12 @@ class FastMCP:
                     app.state.channels.clear()
 
         app = FastAPI(title=self.name, lifespan=lifespan)
+        app.add_middleware(
+            LoopbackBoundary,
+            host=self.host,
+            json_paths={"/messages"},
+            nested=False,
+        )
 
         @app.get("/sse")
         async def connect(request: Request):

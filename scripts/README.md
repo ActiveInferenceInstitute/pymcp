@@ -13,6 +13,8 @@ These scripts are not examples; they back the arms of `./run.sh` (see
 | --- | --- | --- |
 | `gnn_conformance.py` | `./run.sh gnn` | Installs the revision `.github/gnn-pin.json` records into `.gnn-venv/`, runs the shared `python -m gnn.importers check` reader from that environment (pin, pointer and spec validation), and type-checks the specifications the reader discovers. Prints a JSON verdict. |
 | `check_docs.py` | `./run.sh links` | Checks every relative Markdown link in tracked `*.md` files and that each page under `docs/` appears in `docs/documentation-index.md`. |
+| `check_packaging.py` | `./run.sh docs` | Checks the version against the changelog release state, `__version__` and README, the `pymdp_mcp`-only wheel/import history, both documented install histories, and MIT license metadata. |
+| `check_dependencies.py` | `./run.sh docs` | Checks runtime dependency floors, `uv.lock` agreement with runtime/dev declarations, resolved versions, and scoped pytest warning filters. |
 | `gate_facts.py` | `./run.sh docs` (`--check`) and `--record` | Re-runs the arms, writes `docs/_generated/arms.json`, and renders `docs/_generated/gate-facts.md`. |
 
 ## Prepared runtime

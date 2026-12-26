@@ -9,17 +9,18 @@ check mode.
     ./run.sh setup && uv run --frozen python scripts/gate_facts.py --record
     uv run --frozen python scripts/gate_facts.py --check
 
-`--record` re-runs every gate arm through `./run.sh` (so the timing describes
-the real entry point), writes `docs/_generated/arms.json`, and renders the
-Markdown. `--check` re-renders from `docs/_generated/arms.json` and fails if the
-committed Markdown differs, which catches a hand-edited table. Neither mode
-claims a speedup: the receipt records whatever the host measured.
+`--record` times gate commands through `./run.sh`. It measures `docs-source`
+instead of `docs`, so it can write the receipt before checking it. `--check`
+checks live test counts and re-renders `docs/_generated/arms.json`, failing if
+the Markdown differs. Neither mode claims a speedup: the receipt records
+whatever the host measured.
 """
 
 from __future__ import annotations
 
 import json
 import platform
+import re
 import subprocess
 import sys
 import time
@@ -30,9 +31,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = REPO_ROOT / "docs" / "_generated"
 RECEIPT = OUT_DIR / "arms.json"
 FACTS = OUT_DIR / "gate-facts.md"
+RUN_SH = REPO_ROOT / "run.sh"
 SCHEMA = "pymcp-gate-facts/v1"
-ARMS = ("lint", "test", "test-full", "links", "gnn")
+ARMS = ("lint", "test", "test-full", "links", "docs-source", "gnn")
 TIMED_SETS = {"test": "fast arm", "test-full": "full suite"}
+UV_GATE = re.compile(r'^UV_GATE_VERSION="([^"]+)"', re.MULTILINE)
+RECEIPT_UV = re.compile(r"^uv ([^\s]+)")
 # `uv --version` prints "uv X.Y.Z (…)", so the renderer embeds it verbatim.
 
 
@@ -128,7 +132,7 @@ def record() -> int:
     if failed:
         print(f"recorded, but these arms failed: {', '.join(failed)}", file=sys.stderr)
         return 1
-    return 0
+    return check()
 
 
 def render(receipt: dict) -> str:
@@ -158,7 +162,9 @@ def render(receipt: dict) -> str:
     lines += [
         "",
         "`./run.sh setup` is excluded: it is the one-time frozen-lock install, "
-        "not a gate arm.",
+        "not a gate arm. `./run.sh docs-source` measures links and packaging/dependency "
+        "policy; `./run.sh docs` also checks these generated facts, so that check "
+        "runs after recording and is not timed here.",
         "",
         "## Test suite",
         "",
@@ -184,6 +190,23 @@ def check() -> int:
         )
         return 1
     receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))
+    recorded_arms = tuple(arm.get("arm") for arm in receipt.get("arms", []))
+    if recorded_arms != ARMS:
+        print(
+            "docs/_generated/arms.json arms are stale; re-record with "
+            "`uv run --frozen python scripts/gate_facts.py --record`",
+            file=sys.stderr,
+        )
+        return 1
+    gate_match = UV_GATE.search(RUN_SH.read_text(encoding="utf-8"))
+    receipt_match = RECEIPT_UV.match(receipt.get("uv") or "")
+    if gate_match and (not receipt_match or receipt_match.group(1) != gate_match.group(1)):
+        print(
+            "docs/_generated/arms.json uv does not match run.sh UV_GATE_VERSION; "
+            "re-record with `uv run --frozen python scripts/gate_facts.py --record`",
+            file=sys.stderr,
+        )
+        return 1
     live = test_counts()
     if live != receipt.get("tests"):
         print(
