@@ -3,41 +3,47 @@
     {
       "arm": "lint",
       "command": "./run.sh lint",
-      "seconds": 0.18,
+      "seconds": 0.22,
       "status": "pass"
     },
     {
       "arm": "test",
       "command": "./run.sh test",
-      "seconds": 123.55,
+      "seconds": 55.93,
       "status": "pass"
     },
     {
       "arm": "test-full",
       "command": "./run.sh test-full",
-      "seconds": 86.84,
+      "seconds": 60.81,
       "status": "pass"
     },
     {
       "arm": "links",
       "command": "./run.sh links",
-      "seconds": 0.12,
+      "seconds": 0.17,
+      "status": "pass"
+    },
+    {
+      "arm": "docs-source",
+      "command": "./run.sh docs-source",
+      "seconds": 0.39,
       "status": "pass"
     },
     {
       "arm": "gnn",
       "command": "./run.sh gnn",
-      "seconds": 6.9,
+      "seconds": 1.82,
       "status": "pass"
     }
   ],
-  "commit": "a879a9f",
-  "host": "Linux x86_64",
+  "commit": "fa6fdf1",
+  "host": "Darwin arm64",
   "python": "3.12.16",
-  "recorded": "2026-12-07T04:00:14Z",
+  "recorded": "2026-12-26T01:18:56Z",
   "schema": "pymcp-gate-facts/v1",
   "tests": {
-    "collected": 205,
+    "collected": 208,
     "files": {
       "tests/test_additional_functions.py": {
         "collected": 20,
@@ -72,11 +78,11 @@
         "slow": 0
       },
       "tests/test_mcp_full.py": {
-        "collected": 5,
+        "collected": 6,
         "slow": 0
       },
       "tests/test_mcp_tools.py": {
-        "collected": 15,
+        "collected": 17,
         "slow": 0
       },
       "tests/test_package_namespace.py": {
@@ -98,5 +104,5 @@
     },
     "slow": 0
   },
-  "uv": "uv 0.13.12 (093e301bd 2026-12-01 x86_64-unknown-linux-gnu)"
+  "uv": "uv 0.13.6 (329bf9448 2026-10-26 aarch64-apple-darwin)"
 }
