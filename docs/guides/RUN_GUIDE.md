@@ -15,7 +15,7 @@ The gate scripts and tests import `pymdp_mcp`.
 | `test` *(default)* | `./run.sh test` | `uv run --frozen python -m pytest tests/ -q -m "not slow"` |
 | `test-full` | `./run.sh test-full` | `uv run --frozen python -m pytest tests/ -q` |
 | `links` | `./run.sh links` | `scripts/check_docs.py` — Markdown relative links + `docs/` index coverage |
-| `docs` | `./run.sh docs` | `links`, then `scripts/gate_facts.py --check` (generated facts are current) |
+| `docs` | `./run.sh docs` | `links`, `scripts/check_packaging.py` + `scripts/check_dependencies.py` (release/package, license, dependency and warning-filter policy), then `scripts/gate_facts.py --check` (generated facts are current) |
 | `gnn` | `./run.sh gnn` | `scripts/gnn_conformance.py` — the shared `gnn.importers` reader in the pinned parser environment, then a type check |
 | `all` | `./run.sh all` | `lint`, `test-full`, `docs`, `gnn` |
 
@@ -24,6 +24,31 @@ Run `./run.sh --help` for the same list from the script itself.
 There is **no `types` arm**: the repository declares no type checker (no mypy,
 pyright or pytype dependency, and no configuration or CI step for one). Adding
 one is a code change, not a gate wiring change.
+
+## Packaging, dependency and release policy
+
+The `docs` arm runs `scripts/check_packaging.py` and
+`scripts/check_dependencies.py` before `scripts/gate_facts.py --check`:
+
+- While `CHANGELOG.md` marks `2.0.0` as unreleased, the manifest, lockfile and
+  package literal must stay on a PEP 440 pre-release (`2.0.0.dev0`), the wheel
+  target must ship only `src/pymdp_mcp` with no `mcp` imports, and the README
+  must keep both documented import histories (`v1.0.3` uses `mcp.utils`,
+  `main` uses `pymdp_mcp.utils`).
+- Every runtime dependency declares a lower bound and matches the frozen
+  `uv.lock`; dev dependencies match too. Pytest warning filters must not be
+  global ignores, and first-party `pymdp_mcp` warnings must be errors.
+- The manifest declares the SPDX `MIT` license and `LICENSE` (PEP 639, hatchling
+  `>=1.27`), and the Dockerfile copies `LICENSE` into the build context.
+- One uv release (`0.13.6`) is enforced by `run.sh`, passed explicitly as
+  `uv-version` to both CI setup steps, pinned in the Dockerfile, and must
+  satisfy `[tool.uv] required-version` (the wider install compatibility floor).
+  With dependency provisioning authorized, build a wheel
+  (`uv build --wheel`) and confirm its `.dist-info/METADATA` carries
+  `License-Expression: MIT` / `License-File: LICENSE` and that only
+  `pymdp_mcp/` is shipped (`python -m zipfile -l dist/*.whl`). The offline
+  check gates the manifest fields; the wheel build/runtime import verification
+  remains a separate authorized artifact check.
 
 `ruff` is configured with `[tool.ruff] fix = true`, so plain `ruff check`
 rewrites the tree. The `lint` arm passes `--no-fix`; a gate must not edit the
@@ -52,15 +77,29 @@ Generated counts and per-arm wall times live in
 
 Both jobs install the toolchain with the shared org composite action
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`
-(`python-version: "3.12"`; it installs a pinned uv plus the interpreter and
-leaves the job name untouched). The `tests` job syncs the frozen lock exactly
+(`python-version: "3.12"`, `uv-version: "0.13.6"`; it installs a pinned uv plus
+the interpreter and leaves the job name untouched). The `tests` job syncs the frozen lock exactly
 once and runs lint, docs and the full suite in that one environment. The
 `gnn-conformance` job installs no project dependency: `./run.sh gnn` builds its
 own `.gnn-venv/` (gitignored) for the parser.
 
-> Hosted GitHub Actions is currently unavailable for the Active Inference
-> Institute organization, so these jobs do not run. `./run.sh all` run locally
-> is the evidence for a change; report each arm as it ran.
+### Local gate receipts while hosted CI is unavailable
+
+Hosted GitHub Actions is billing-locked for the Active Inference Institute
+organization, so these workflow jobs do not execute on current commits. Until
+hosted CI runs again:
+
+1. Run `./run.sh all` locally on the exact commit proposed for merge.
+2. Fill in the **Local gate receipt** section of
+   [`.github/pull_request_template.md`](../../.github/pull_request_template.md)
+   in the PR body: commit SHA, host/date, and the pass/fail result for `lint`,
+   `test-full`, `docs` and `gnn`, with the output excerpt.
+3. A PR without a complete passing receipt is not merge-ready, even when the
+   workflow file itself is valid.
+4. When Actions is restored, verify the branch protection/ruleset requires both
+   `tests` and `gnn-conformance`; the owner check is
+   `gh api repos/ActiveInferenceInstitute/pymcp/branches/main/protection`.
+   Record the verification result in the PR or release note.
 
 ## The GNN arm
 

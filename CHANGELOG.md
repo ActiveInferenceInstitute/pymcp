@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [2.0.0] - Unreleased
 
+### Release state and packaging
+- `pyproject.toml`, `uv.lock` and `pymdp_mcp.__version__` declare the PEP 440
+  development pre-release `2.0.0.dev0` while `2.0.0` remains unreleased. The
+  MCP handshake and REST schema report that exact version; a final `2.0.0`
+  artifact is produced only with the tagged release.
+- `scripts/check_packaging.py` (called by `./run.sh docs`) gates the release
+  state: an unreleased changelog entry requires a development version, the
+  wheel ships only `src/pymdp_mcp` with no `mcp` import, the README keeps both
+  the `v1.0.3` (`mcp.utils`) and `main` (`pymdp_mcp.utils`) import histories,
+  and the MIT license metadata matches `LICENSE`.
+
 ### Breaking changes — import package renamed to `pymdp_mcp`
 
 - On 2026-12-09, [#46](https://github.com/ActiveInferenceInstitute/pymcp/pull/46)
@@ -25,6 +36,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   checks both against `pyproject.toml`.
 - `pyproject.toml` names the Active Inference Institute as author instead of a
   placeholder `example.com` contact.
+- `pyproject.toml` declares the SPDX `MIT` license and `LICENSE` license file
+  (PEP 639, with the hatchling build requirement raised to `>=1.27`) alongside
+  the existing MIT classifier.
+- `[tool.pytest.ini_options] filterwarnings` no longer mutes all
+  `DeprecationWarning` and `UserWarning` globally: first-party `pymdp_mcp` and
+  test warnings are errors, and only named third-party dependency modules are
+  ignored. `scripts/check_dependencies.py` gates both dependency floors/lock
+  agreement and the warning-filter policy.
 
 ### Native contract cutover
 - Explicit native-object tool registry shared by MCP, REST and direct clients;
@@ -49,6 +68,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `run.sh` — the single gate entry point: `setup`, `lint`, `test` (fast arm),
   `test-full`, `links`, `docs`, `gnn`, `all`. CI calls these arms, so no gate
   command is duplicated in the workflow.
+- `scripts/check_packaging.py` — release/package contract check (version matches
+  the unreleased/released changelog state, wheel target and import history,
+  MIT license metadata) and `scripts/check_dependencies.py` — dependency-floor,
+  frozen-lock and warning-policy check; both run in the `docs` arm.
+- `.github/pull_request_template.md` — records the required local `./run.sh all`
+  gate receipt (commit, host, per-arm pass) while hosted Actions are unavailable.
 - `scripts/gnn_conformance.py` — the pinned GNN check as a script instead of two
   inline heredocs in the workflow. It verifies `.github/gnn-pin.json`
   (`gnn-importer-pin/v1`), installs the pinned revision into an isolated
@@ -65,9 +90,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   this repository still reads is the revision it must install.
 - `scripts/check_docs.py` — relative Markdown link check plus `docs/`
   documentation-index coverage, run by `./run.sh links`.
-- `scripts/gate_facts.py` — records per-arm wall times and collected test counts
-  into `docs/_generated/arms.json` and renders
-  `docs/_generated/gate-facts.md`; `--check` is part of the `docs` arm.
+- `scripts/gate_facts.py` — records gate wall times and collected test counts
+  into `docs/_generated/arms.json` and renders `docs/_generated/gate-facts.md`.
+  Recording times `./run.sh docs-source` (links and packaging/dependency
+  policy), then checks the newly generated facts separately. `./run.sh docs`
+  still requires both the source checks and current generated facts.
 - Documentation: `docs/guides/RUN_GUIDE.md` (arms, CI jobs, pin facts),
   `docs/documentation-index.md` (flat index), `docs/_generated/README.md`.
 
@@ -87,8 +114,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   (pinned `@7159e67…`, `python-version: "3.12"`). The `tests` job syncs the
   frozen lock once and runs lint, docs and the full suite in that one
   environment; the `gnn-conformance` job installs no project dependency.
-- Test suite: the eight simulation/visualization tests that dominate wall time
-  are marked `slow`; `./run.sh test` deselects exactly those.
+- Test suite: `pyproject.toml` declares the `slow` marker and `./run.sh test`
+  deselects marked tests; no tests are currently marked `slow`, so `test` and
+  `test-full` select the same suite.
 - Lint debt retired: 435 ruff findings (W293/W291 whitespace, F401 unused
   imports, F841 unused locals, E402, I001) fixed, with `E402` exempted for
   `tests/*` and `scripts/*` because those files put `src/` on `sys.path` before
@@ -104,7 +132,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   transition, not this later API cutover. Current gate counts come only from
   `docs/_generated/gate-facts.md` after an actual canonical producer run.
 
-### Fixed
+ ### Fixed
+- Loopback SSE and REST requests now reject missing or non-loopback `Host`
+  headers and cross-origin `Origin` headers, and POST endpoints require
+  `Content-Type: application/json`.
+- Client configuration writes are atomic: the directory is `0700`, the file is
+  created `0600` with `O_NOFOLLOW`, and replacement does not follow a symlink.
+- The gate uv pin `0.13.6` is passed explicitly to CI and the image, with
+  `[tool.uv] required-version` declaring the wider compatibility floor;
+  `scripts/check_packaging.py` checks the pins and the Dockerfile `LICENSE`
+  copy.
 - Restored the sidecar's `docs/INTEGRATION.md` and `docs/AGENTS.md` entries:
   the pinned InstituteOS validator resolves `docs[]` relative to `.aii/`, not
   the repository root; the audit's proposed `.aii/docs/` prefix was incorrect.

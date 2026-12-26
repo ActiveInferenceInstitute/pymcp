@@ -11,7 +11,8 @@
 #   ./run.sh test        fast arm: the suite minus tests marked `slow` (default)
 #   ./run.sh test-full   every collected test — the arm CI requires
 #   ./run.sh links       Markdown relative links + docs/ index coverage
-#   ./run.sh docs        links + generated-facts drift (docs/_generated/)
+#   ./run.sh docs-source links + packaging/dependency policy (timed by --record)
+#   ./run.sh docs        docs-source + generated-facts drift
 #   ./run.sh gnn         pinned GNN conformance check
 #   ./run.sh all         lint, test-full, docs, gnn
 #
@@ -55,6 +56,10 @@ arm_lint() { run_uv ruff check --no-fix; }
 arm_test() { run_uv python -m pytest tests/ -q -m "not slow"; }
 arm_test_full() { run_uv python -m pytest tests/ -q; }
 arm_links() { run_uv python scripts/check_docs.py; }
+arm_policy() {
+  run_uv python scripts/check_packaging.py
+  run_uv python scripts/check_dependencies.py
+}
 arm_facts_check() { run_uv python scripts/gate_facts.py --check; }
 arm_gnn() {
   # The pinned parser lives in its own .gnn-venv/, so the arm never needs the
@@ -64,8 +69,13 @@ arm_gnn() {
   uv run --no-project --python "$PYTHON_VERSION" python scripts/gnn_conformance.py
 }
 
-arm_docs() {
+arm_docs_source() {
   arm_links
+  arm_policy
+}
+
+arm_docs() {
+  arm_docs_source
   arm_facts_check
 }
 
@@ -89,6 +99,7 @@ main() {
     test) arm_test ;;
     test-full) arm_test_full ;;
     links) arm_links ;;
+    docs-source) arm_docs_source ;;
     docs) arm_docs ;;
     gnn) arm_gnn ;;
     all) arm_all ;;

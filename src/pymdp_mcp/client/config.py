@@ -3,6 +3,7 @@ import copy
 import json
 import math
 import os
+import secrets
 from numbers import Real
 from pathlib import Path
 
@@ -62,11 +63,57 @@ def load_config(config_path=None):
     return validate_config(merge_configs(DEFAULT_CONFIG, user))
 
 
+def _atomic_write_private(path: Path, payload: bytes) -> None:
+    directory = path.parent
+    directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if directory != Path("."):
+        try:
+            os.chmod(directory, 0o700)
+        except OSError:
+            pass
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    temporary = None
+    fd = None
+    for _ in range(16):
+        candidate = directory / f".{path.name}.{secrets.token_hex(8)}.tmp"
+        try:
+            fd = os.open(candidate, flags, 0o600)
+        except FileExistsError:
+            continue
+        temporary = candidate
+        break
+    if fd is None or temporary is None:
+        raise FileExistsError(f"could not create a private temporary file beside {path}")
+    try:
+        if hasattr(os, "fchmod"):
+            try:
+                os.fchmod(fd, 0o600)
+            except OSError:
+                pass
+        with os.fdopen(fd, "wb") as handle:
+            fd = None
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+        temporary = None
+    finally:
+        if fd is not None:
+            os.close(fd)
+        if temporary is not None:
+            try:
+                os.unlink(temporary)
+            except OSError:
+                pass
+
+
 def save_config(config, config_path=None):
     validated = validate_config(merge_configs(DEFAULT_CONFIG, config))
     path = Path(config_path) if config_path is not None else get_config_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(validated, allow_nan=False, indent=2))
+    payload = json.dumps(validated, allow_nan=False, indent=2).encode("utf-8")
+    _atomic_write_private(path, payload)
     return True
 
 

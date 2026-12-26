@@ -1,8 +1,8 @@
 FROM python:3.12-slim
 
 WORKDIR /app
-RUN pip install --no-cache-dir uv==0.13.8
-COPY pyproject.toml uv.lock README.md ./
+RUN pip install --no-cache-dir uv==0.13.6
+COPY pyproject.toml uv.lock README.md LICENSE ./
 COPY src ./src
 RUN uv sync --frozen --no-dev --no-editable --python /usr/local/bin/python
 RUN useradd --create-home --uid 10001 appuser \

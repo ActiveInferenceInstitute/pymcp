@@ -4,6 +4,7 @@ import builtins
 import copy
 import io
 import json
+import stat
 import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
@@ -240,3 +241,46 @@ def test_toolkit_cannot_label_png_bytes_as_svg_in_a_trusted_local_destination(tm
             await MCPToolKit(direct).visualize_agent_model("a", str(wrong))
         assert not wrong.exists()
     asyncio.run(scenario())
+
+
+def test_rest_loopback_boundary_rejects_rebound_hosts_cross_origins_and_non_json_posts(tmp_path):
+    async def scenario():
+        app = create_app(output_root=tmp_path)
+        for headers in ({"Host": ""}, {"Host": "evil.example:8080"},
+                        {"Origin": "http://evil.example"}):
+            status, _, _ = await asgi_request(app, "GET", "/ping", headers=headers)
+            assert status == 403
+        status, _, _ = await asgi_request(
+            app, "POST", "/sessions", {"agent_id": "a", "env_id": "e"},
+            headers={"Content-Type": "text/plain"})
+        assert status == 415
+        status, _, _ = await asgi_request(
+            app, "GET", "/ping", headers={"Origin": "http://localhost:8080"})
+        assert status == 200
+        payload = {"params": {"name": "safe", "generative_model": ONE_CELL}}
+        status, envelope = document(await asgi_request(
+            app, "POST", "/tools/create_agent", payload,
+            headers={"Origin": "http://127.0.0.1:8080",
+                     "Content-Type": "application/json; charset=utf-8"}))
+        assert status == 200 and envelope["result"]["id"] == "safe"
+    asyncio.run(scenario())
+
+
+def test_save_config_creates_private_atomic_files_and_does_not_follow_symlinks(tmp_path):
+    directory = tmp_path / "private"
+    path = directory / "config.json"
+    save_config({"auth": {"token": "synthetic-token"}}, path)
+    assert stat.S_IMODE(directory.stat().st_mode) == 0o700
+    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert load_config(path)["auth"]["token"] == "synthetic-token"
+    assert not [item for item in directory.iterdir() if item.name.endswith(".tmp")]
+    target = tmp_path / "target.json"
+    target.write_text("{}")
+    target.chmod(0o644)
+    link = directory / "link.json"
+    link.symlink_to(target)
+    save_config({"auth": {"token": "replacement"}}, link)
+    assert not link.is_symlink()
+    assert stat.S_IMODE(link.stat().st_mode) == 0o600
+    assert load_config(link)["auth"]["token"] == "replacement"
+    assert target.read_text() == "{}"

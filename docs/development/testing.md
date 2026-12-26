@@ -67,7 +67,11 @@ source-wording assertions as behavioral acceptance.
   [`../.github/GNN.md`](../../.github/GNN.md).
 
 GitHub Actions is billing-locked org-wide, so local runs are the only gate that
-executes today; `./run.sh all` is the local equivalent of both jobs.
+executes today; `./run.sh all` is the local equivalent of both jobs. Its
+receipt (commit, host/date, per-arm pass/fail) is required in the PR body using
+[`.github/pull_request_template.md`](../../.github/pull_request_template.md);
+record restoration of hosted checks and branch-protection verification in the
+PR or release note when Actions returns.
 
 ## Lint
 

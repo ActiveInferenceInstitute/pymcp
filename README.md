@@ -34,10 +34,12 @@ this is not complete or automatically equivalent access to every PyMDP API.
 
 ## Status
 
-The quickstart and server commands below use **2.0.0 (unreleased)** from
-`main`. The latest GitHub release,
+The quickstart and server commands below use the development pre-release
+**2.0.0.dev0 (unreleased)** from `main`. The latest GitHub release,
 [`v1.0.3`](https://github.com/ActiveInferenceInstitute/pymcp/releases/tag/v1.0.3),
-uses `mcp` where `main` uses `pymdp_mcp`. See [Installation](#installation).
+uses `mcp` where `main` uses `pymdp_mcp`. Manifest metadata stays on the
+`2.0.0.dev0` development version until the renamed package is tagged and
+released; see [Installation](#installation).
 
 The native contract targets the declared `inferactively-pymdp>=1.0.5`,
 locked at 1.0.5. MCP (SSE/stdio), REST and direct clients share an explicit
@@ -127,7 +129,7 @@ The tag predates `run.sh` and its lockfile describes another project.
 Use `from mcp.utils import PyMDPInterface` with the
 [tagged quickstart](https://github.com/ActiveInferenceInstitute/pymcp/blob/v1.0.3/README.md#quickstart-interface-directly).
 
-### Development (`main`, 2.0.0 unreleased)
+### Development (`main`, 2.0.0.dev0 unreleased)
 
 From the root of a `main` checkout, install the project with its frozen lock.
 
@@ -139,10 +141,12 @@ From the root of a `main` checkout, install the project with its frozen lock.
 
 Use `from pymdp_mcp.utils import PyMDPInterface` as shown below. When migrating
 PyMCP imports, replace `mcp` with `pymdp_mcp`. There is no compatibility shim,
-so `mcp` remains available to the official SDK. See the [changelog](CHANGELOG.md).
+so `mcp` remains available to the official SDK. Building from `main` before the
+tagged release produces a `2.0.0.dev0` pre-release artifact; do not pin it as a
+stable `2.0.0` release. See the [changelog](CHANGELOG.md).
 
 For an existing prepared environment, launch its interpreter directly with
-this checkout's `src` selected. Docker provisions uv 0.13.8 and a frozen,
+this checkout's `src` selected. Docker provisions uv 0.13.6 and a frozen,
 no-dev/non-editable environment; source tests do not qualify the image.
 See [setup](docs/guides/setup.md) for exact launch and exposure boundaries.
 
@@ -262,14 +266,16 @@ are in [scripts/README.md](scripts/README.md).
 ```bash
 ./run.sh setup       # install the committed lock (Python 3.12)
 ./run.sh test        # fast arm: the suite minus the `slow` tests
-./run.sh all         # lint, full suite, docs, pinned GNN conformance
+./run.sh all         # lint, full suite, docs (links + packaging/dependency policy), GNN conformance
 ```
 
 `./run.sh` is the single gate entry point; both CI jobs call its arms, so there
-is no second copy of a test or lint command anywhere. Hosted GitHub Actions is
-currently unavailable for the organization, so the workflow does not run:
-`./run.sh all` run locally is the evidence for a change. See the
-[Run Guide](docs/guides/RUN_GUIDE.md) for the arm list and
+is no second copy of a test or lint command anywhere. The `docs` arm also runs
+the packaging and dependency-policy checks. Hosted GitHub Actions is currently
+unavailable for the organization, so the workflow does not run: `./run.sh all`
+run locally is the evidence for a change, and its receipt must be recorded in
+the PR body using [`.github/pull_request_template.md`](.github/pull_request_template.md).
+See the [Run Guide](docs/guides/RUN_GUIDE.md) for the arm list and
 [`docs/_generated/gate-facts.md`](docs/_generated/gate-facts.md) for the
 generated test counts and per-arm wall times.
 
