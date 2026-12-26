@@ -271,9 +271,8 @@ are in [scripts/README.md](scripts/README.md).
 
 `./run.sh` is the single gate entry point; both CI jobs call its arms, so there
 is no second copy of a test or lint command anywhere. The `docs` arm also runs
-the packaging and dependency-policy checks. Hosted GitHub Actions is currently
-unavailable for the organization, so the workflow does not run: `./run.sh all`
-run locally is the evidence for a change, and its receipt must be recorded in
+the packaging and dependency-policy checks. While this repository’s CI workflow is
+disabled, run `./run.sh all` on the proposed commit and record the receipt in
 the PR body using [`.github/pull_request_template.md`](.github/pull_request_template.md).
 See the [Run Guide](docs/guides/RUN_GUIDE.md) for the arm list and
 [`docs/_generated/gate-facts.md`](docs/_generated/gate-facts.md) for the

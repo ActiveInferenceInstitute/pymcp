@@ -85,9 +85,7 @@ own `.gnn-venv/` (gitignored) for the parser.
 
 ### Local gate receipts while hosted CI is unavailable
 
-Hosted GitHub Actions is billing-locked for the Active Inference Institute
-organization, so these workflow jobs do not execute on current commits. Until
-hosted CI runs again:
+While this repository's CI workflow is disabled, follow these steps.
 
 1. Run `./run.sh all` locally on the exact commit proposed for merge.
 2. Fill in the **Local gate receipt** section of
@@ -96,7 +94,7 @@ hosted CI runs again:
    `test-full`, `docs` and `gnn`, with the output excerpt.
 3. A PR without a complete passing receipt is not merge-ready, even when the
    workflow file itself is valid.
-4. When Actions is restored, verify the branch protection/ruleset requires both
+4. When the workflow is re-enabled, verify the branch protection/ruleset requires both
    `tests` and `gnn-conformance`; the owner check is
    `gh api repos/ActiveInferenceInstitute/pymcp/branches/main/protection`.
    Record the verification result in the PR or release note.
