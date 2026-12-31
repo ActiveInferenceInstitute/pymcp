@@ -12,6 +12,7 @@ from tests.test_mcp_full import make_server
 def test_version_matches_pyproject():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     assert pymdp_mcp.__version__ == project["version"]
+    assert f'version: "{pymdp_mcp.__version__}"\n' in (ROOT / "CITATION.cff").read_text()
 
 
 def test_rest_openapi_reports_package_version(tmp_path):
