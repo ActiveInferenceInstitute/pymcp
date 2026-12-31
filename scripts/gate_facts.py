@@ -64,6 +64,9 @@ def test_counts() -> dict:
     slow = pytest(["tests/", "--collect-only", "-q", "-m", "slow"])
     if collected.returncode != 0:
         raise SystemExit(f"pytest collection failed:\n{collected.stderr}")
+    # pytest exits 5 when the marker selects nothing: a real zero, not a failure.
+    if slow.returncode not in (0, 5):
+        raise SystemExit(f"pytest slow-marker collection failed:\n{slow.stderr}")
 
     per_file: dict[str, int] = {}
     for line in collected.stdout.splitlines():
