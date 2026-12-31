@@ -3,47 +3,47 @@
     {
       "arm": "lint",
       "command": "./run.sh lint",
-      "seconds": 0.22,
+      "seconds": 0.05,
       "status": "pass"
     },
     {
       "arm": "test",
       "command": "./run.sh test",
-      "seconds": 55.93,
+      "seconds": 50.89,
       "status": "pass"
     },
     {
       "arm": "test-full",
       "command": "./run.sh test-full",
-      "seconds": 60.81,
+      "seconds": 51.47,
       "status": "pass"
     },
     {
       "arm": "links",
       "command": "./run.sh links",
-      "seconds": 0.17,
+      "seconds": 0.08,
       "status": "pass"
     },
     {
       "arm": "docs-source",
       "command": "./run.sh docs-source",
-      "seconds": 0.39,
+      "seconds": 0.3,
       "status": "pass"
     },
     {
       "arm": "gnn",
       "command": "./run.sh gnn",
-      "seconds": 1.82,
+      "seconds": 34.0,
       "status": "pass"
     }
   ],
-  "commit": "fa6fdf1",
-  "host": "Darwin arm64",
-  "python": "3.12.16",
-  "recorded": "2026-12-26T01:18:56Z",
+  "commit": "9a78687",
+  "host": "Linux x86_64",
+  "python": "3.12.15",
+  "recorded": "2026-12-31T01:46:40Z",
   "schema": "pymcp-gate-facts/v1",
   "tests": {
-    "collected": 208,
+    "collected": 210,
     "files": {
       "tests/test_additional_functions.py": {
         "collected": 20,
@@ -94,7 +94,7 @@
         "slow": 0
       },
       "tests/test_session_retention.py": {
-        "collected": 1,
+        "collected": 3,
         "slow": 0
       },
       "tests/test_version_metadata.py": {
@@ -104,5 +104,5 @@
     },
     "slow": 0
   },
-  "uv": "uv 0.13.6 (329bf9448 2026-10-26 aarch64-apple-darwin)"
+  "uv": "uv 0.13.6 (x86_64-unknown-linux-gnu)"
 }

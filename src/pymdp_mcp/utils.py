@@ -451,6 +451,17 @@ class PyMDPInterface:
     def run_simulation(self, agent_id: str, env_id: str, num_steps: int = 10,
                        save_history: bool = True, planning_horizon: int = None,
                        stop_on_done: bool = False) -> dict:
+        return self._simulate(agent_id, env_id, num_steps, save_history,
+                              planning_horizon, stop_on_done)
+
+    def _simulate(self, agent_id, env_id, num_steps=10, save_history=True,
+                  planning_horizon=None, stop_on_done=False, session=None):
+        """Run one simulation; ``session`` adopts the saved run before eviction.
+
+        Eviction protects only runs a session already lists, so a session run
+        has to be listed before the shared history is trimmed. Otherwise the
+        new run is the only unreferenced entry and is the one dropped.
+        """
         self._horizon(agent_id, planning_horizon)
         steps = integer(num_steps, "num_steps", 0, self.limits.max_steps)
         if type(save_history) is not bool or type(stop_on_done) is not bool:
@@ -502,6 +513,8 @@ class PyMDPInterface:
                    "environment": self.get_environment(env_id), "log_keys": log_keys}
         if save_history:
             self.simulation_history[simulation_id] = history
+            if session is not None:
+                session["simulation_ids"].append(simulation_id)
             self._evict_history()
         return {"id": simulation_id, "simulation_id": simulation_id, "agent_id": agent_id,
                 "env_id": env_id, "timesteps": copy.deepcopy(timesteps),
@@ -595,9 +608,8 @@ class PyMDPInterface:
         existing = self._require(self.get_session_history(session_id))["num_steps"]
         if existing + steps > self.limits.max_steps or len(session["simulation_ids"]) >= self.limits.max_runs:
             raise ValueError("session retention/step budget exhausted")
-        result = self._require(self.run_simulation(session["agent_id"], session["env_id"], steps,
-                                                  stop_on_done=stop_on_done))
-        session["simulation_ids"].append(result["simulation_id"])
+        result = self._simulate(session["agent_id"], session["env_id"], steps,
+                                stop_on_done=stop_on_done, session=session)
         return {**result, "session_id": session_id}
 
     @public
