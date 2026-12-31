@@ -329,6 +329,9 @@ If you use this project in research, please cite the underlying PyMDP library:
 }
 ```
 
+[`CITATION.cff`](CITATION.cff) holds the machine-readable record, with the
+PyMDP article as the preferred citation.
+
 ---
 
 ## License

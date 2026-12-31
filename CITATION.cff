@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this project in research, please cite the underlying PyMDP library (preferred-citation)."
+title: "PyMCP — MCP + REST for PyMDP Active Inference"
+type: software
+abstract: "Model Context Protocol (MCP) and REST interface for PyMDP active inference."
+# Authors as declared in pyproject.toml. LICENSE: Copyright (c) 2025 Cole Medin.
+authors:
+  - name: "Active Inference Institute"
+version: "2.0.0.dev0"
+license: MIT
+repository-code: "https://github.com/ActiveInferenceInstitute/pymcp"
+preferred-citation:
+  type: article
+  title: "pymdp: A Python library for active inference in discrete state spaces"
+  authors:
+    - family-names: "Heins"
+      given-names: "Conor"
+    - family-names: "Millidge"
+      given-names: "Beren"
+    - family-names: "Demekas"
+      given-names: "Daphne"
+    - family-names: "Klein"
+      given-names: "Brennan"
+    - family-names: "Friston"
+      given-names: "Karl"
+    - family-names: "Couzin"
+      given-names: "Iain D."
+    - family-names: "Tschantz"
+      given-names: "Alexander"
+  journal: "Journal of Open Source Software"
+  publisher:
+    name: "The Open Journal"
+  year: 2022
+  volume: 7
+  issue: 73
+  start: 4098
+  doi: "10.21105/joss.04098"
+  url: "https://doi.org/10.21105/joss.04098"
