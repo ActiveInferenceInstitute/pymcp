@@ -4,7 +4,8 @@
 Policy:
 - Every runtime dependency declares a lower bound.
 - `uv.lock` agrees with `pyproject.toml`'s runtime and dev dependency
-  declarations and resolves every runtime dependency at or above its floor.
+  declarations and resolves every runtime dependency at or above its floor; a
+  `~=` declaration also bounds the locked version to its release series.
 - Pytest warning filters never ignore warnings globally; ignored deprecations
   are scoped to named third-party modules and first-party warnings fail.
 
@@ -43,6 +44,17 @@ def compare(left: tuple[int, ...], right: tuple[int, ...]) -> int:
     padded_left = left + (0,) * (width - len(left))
     padded_right = right + (0,) * (width - len(right))
     return (padded_left > padded_right) - (padded_left < padded_right)
+
+
+def compatible_release(locked: tuple[int, ...], floor: tuple[int, ...]) -> bool:
+    """Whether ``locked`` stays in the release series that ``~=floor`` allows.
+
+    ``~=X.Y`` means ``>=X.Y, ==X.*`` and ``~=X.Y.Z`` means ``>=X.Y.Z, ==X.Y.*``:
+    every segment but the last is pinned.
+    """
+    prefix = floor[:-1]
+    padded = locked + (0,) * (len(prefix) - len(locked))
+    return padded[: len(prefix)] == prefix
 
 
 def parse_requirements(
@@ -122,10 +134,21 @@ def main() -> int:
                     f"uv.lock: {name} {package['version']} does not match {specifier}"
                 )
         elif specifier.startswith("~="):
-            floor = specifier[2:]
-            if compare(version_tuple(package["version"]), version_tuple(floor)) < 0:
+            floor = version_tuple(specifier[2:])
+            locked = version_tuple(package["version"])
+            if len(floor) < 2:
+                problems.append(
+                    f"pyproject.toml: {name}{specifier} needs at least two release "
+                    "segments for a compatible-release bound"
+                )
+            elif compare(locked, floor) < 0:
                 problems.append(
                     f"uv.lock: {name} {package['version']} is below the declared floor {specifier}"
+                )
+            elif not compatible_release(locked, floor):
+                problems.append(
+                    f"uv.lock: {name} {package['version']} is outside the compatible "
+                    f"release series of {specifier}"
                 )
 
     filters = data.get("tool", {}).get("pytest", {}).get("ini_options", {}).get("filterwarnings", [])
