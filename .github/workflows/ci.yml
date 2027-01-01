@@ -3,8 +3,20 @@ name: ci
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - ".aii/config.yaml"
+      - ".aii/readiness.json"
+      - ".dockerignore"
+      - ".gitignore"
+      - ".github/dependabot.yml"
   pull_request:
     branches: [main]
+    paths-ignore:
+      - ".aii/config.yaml"
+      - ".aii/readiness.json"
+      - ".dockerignore"
+      - ".gitignore"
+      - ".github/dependabot.yml"
   workflow_dispatch: {}
 
 concurrency:
@@ -14,9 +26,12 @@ concurrency:
 permissions:
   contents: read
 
-# While this workflow is disabled, run `./run.sh all` locally and record
-# the receipt in the PR body with .github/pull_request_template.md
-# (docs/guides/RUN_GUIDE.md). The jobs are kept in step with run.sh.
+# The hosted workflow is advisory (non-required) when enabled: it complements
+# the local gate receipt and runs on pull requests, main pushes and manual
+# workflow_dispatch. While the workflow is disabled on GitHub, run
+# `./run.sh all` locally and record the receipt in the PR body with
+# .github/pull_request_template.md (docs/guides/RUN_GUIDE.md). The jobs are
+# kept in step with run.sh.
 #
 # Every gate command below is `./run.sh <arm>`, the same entry point a developer
 # runs locally. No pytest/ruff/check command is spelled out in this file: the

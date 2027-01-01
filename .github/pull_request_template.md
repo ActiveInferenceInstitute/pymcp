@@ -5,7 +5,10 @@
 ## Local gate receipt (required while hosted Actions are unavailable)
 
 Run `./run.sh all` from the repository root on the commit being merged and
-paste the receipt here. Do not merge without a passing receipt.
+paste the receipt here. Do not merge without a passing receipt while the hosted
+workflow is disabled. When hosted CI is enabled it is an advisory, non-required
+check on pull requests and `workflow_dispatch`; this receipt remains documented
+local evidence.
 
 - Commit: `<short sha>`
 - Host / date: `<OS and date>`
