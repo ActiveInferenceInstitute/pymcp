@@ -69,9 +69,11 @@ source-wording assertions as behavioral acceptance.
 While this repository’s CI workflow is disabled, run `./run.sh all` locally
 to exercise both jobs. Its
 receipt (commit, host/date, per-arm pass/fail) is required in the PR body using
-[`.github/pull_request_template.md`](../../.github/pull_request_template.md);
-record restoration of hosted checks and branch-protection verification in the
-PR or release note when the workflow is re-enabled.
+[`.github/pull_request_template.md`](../../.github/pull_request_template.md).
+When the workflow is re-enabled it stays an advisory, non-required hosted check
+on pull requests and `workflow_dispatch`; the receipt remains documented local
+evidence, and hosted enablement and first runs are recorded in the PR or
+release note.
 
 ## Lint
 

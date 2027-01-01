@@ -274,6 +274,8 @@ is no second copy of a test or lint command anywhere. The `docs` arm also runs
 the packaging and dependency-policy checks. While this repository’s CI workflow is
 disabled, run `./run.sh all` on the proposed commit and record the receipt in
 the PR body using [`.github/pull_request_template.md`](.github/pull_request_template.md).
+Once re-enabled, the hosted workflow is an advisory, non-required check on pull
+requests and `workflow_dispatch`.
 See the [Run Guide](docs/guides/RUN_GUIDE.md) for the arm list and
 [`docs/_generated/gate-facts.md`](docs/_generated/gate-facts.md) for the
 generated test counts and per-arm wall times.

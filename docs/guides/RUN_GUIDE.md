@@ -83,6 +83,10 @@ once and runs lint, docs and the full suite in that one environment. The
 `gnn-conformance` job installs no project dependency: `./run.sh gnn` builds its
 own `.gnn-venv/` (gitignored) for the parser.
 
+When enabled, the workflow is an advisory, non-required hosted check. It
+appears on pull requests and `workflow_dispatch`, and complements the local
+gate receipt rather than replacing it.
+
 ### Local gate receipts while hosted CI is unavailable
 
 While this repository's CI workflow is disabled, follow these steps.
@@ -94,10 +98,11 @@ While this repository's CI workflow is disabled, follow these steps.
    `test-full`, `docs` and `gnn`, with the output excerpt.
 3. A PR without a complete passing receipt is not merge-ready, even when the
    workflow file itself is valid.
-4. When the workflow is re-enabled, verify the branch protection/ruleset requires both
-   `tests` and `gnn-conformance`; the owner check is
-   `gh api repos/ActiveInferenceInstitute/pymcp/branches/main/protection`.
-   Record the verification result in the PR or release note.
+4. When the workflow is re-enabled, keep it advisory: do not add `tests` or
+   `gnn-conformance` to branch protection or required status checks. The owner
+   action is `gh workflow enable ci.yml --repo ActiveInferenceInstitute/pymcp`;
+   record the enablement and the first hosted runs in the PR or release note.
+   The local receipt remains documented evidence in the PR body.
 
 ## The GNN arm
 
