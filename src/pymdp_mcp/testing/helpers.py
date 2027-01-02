@@ -338,7 +338,7 @@ def plot_test_results(results, output_file, title="Test Results"):
     bars = ax.bar(metrics, values, color=colors)
 
     # Add value labels
-    for bar, value in zip(bars, values):
+    for bar, value in zip(bars, values, strict=False):
         height = bar.get_height()
         ax.text(bar.get_x() + bar.get_width()/2., height + 0.01,
                 f'{value:.2f}' if isinstance(value, float) else str(value),

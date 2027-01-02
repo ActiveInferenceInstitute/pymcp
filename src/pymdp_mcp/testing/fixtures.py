@@ -52,12 +52,12 @@ def create_multimodal_generative_model(num_modalities=2, state_dims=None, contro
     states = [integer(n, "state dimension", 1) for n in state_dims]
     controls = [integer(n, "control dimension", 1) for n in control_dims]
     observations = [states[m % len(states)] + m % 2 for m in range(num_modalities)]
-    cost = sum(s * s * c + s for s, c in zip(states, controls))
+    cost = sum(s * s * c + s for s, c in zip(states, controls, strict=False))
     cost += sum(o * states[m % len(states)] + o for m, o in enumerate(observations))
     if cost > Limits().max_elements or math.prod(controls) > Limits().max_policies:
         raise ValueError("multimodal fixture exceeds resource budget")
     return {"A": [_likelihood(o, states[m % len(states)]).tolist() for m, o in enumerate(observations)],
-            "B": [_transition(s, c).tolist() for s, c in zip(states, controls)],
+            "B": [_transition(s, c).tolist() for s, c in zip(states, controls, strict=False)],
             "C": [[1] + [0] * (o - 1) for o in observations],
             "D": [(np.ones(s) / s).tolist() for s in states],
             "A_dependencies": [[m % len(states)] for m in range(num_modalities)]}

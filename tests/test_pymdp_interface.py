@@ -43,7 +43,7 @@ def test_explicit_weight_normalization_never_changes_the_callers_arrays():
     assert "error" in interface.create_agent("strict", model)
     assert interface.validate_generative_model(model, check_normalization=False)["valid"]
     ok(interface.create_agent("weighted", model, normalize=True))
-    for actual, original in zip((A, B, D), before):
+    for actual, original in zip((A, B, D), before, strict=False):
         np.testing.assert_array_equal(actual, original)
     exported = ok(interface.get_agent("weighted"))
     np.testing.assert_allclose(exported["A"], [[[0.8, 0.2], [0.2, 0.8]]])

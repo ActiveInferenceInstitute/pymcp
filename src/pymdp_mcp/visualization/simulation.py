@@ -39,7 +39,7 @@ def spatial_segments(history):
     shape = history.get("environment", {}).get("grid_size")
     if shape is not None:
         shape = grid_shape(shape)
-    for step, (before, after) in zip(steps, points):
+    for step, (before, after) in zip(steps, points, strict=False):
         clean = []
         for point in (before, after):
             if not isinstance(point, (list, tuple)) or len(point) != 2:

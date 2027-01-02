@@ -140,7 +140,7 @@ def admit_model(model, limits, normalize=False):
     if not isinstance(deps, (list, tuple)) or len(deps) != len(shapes["A"]):
         raise ValueError("A_dependencies must cover each modality")
     clean_deps = []
-    for shape, dependency in zip(shapes["A"], deps):
+    for shape, dependency in zip(shapes["A"], deps, strict=False):
         if not isinstance(dependency, (list, tuple)) or len(dependency) != 1:
             raise ValueError("only one-factor observation dependencies are supported")
         factor = integer(dependency[0], "A dependency", 0, len(states) - 1)
@@ -210,7 +210,7 @@ def admit_model(model, limits, normalize=False):
         clean["D"] = [np.ones(n) / n for n in states]
     for key, original in (("pA", "A"), ("pB", "B")):
         if key in clean:
-            for concentration, probabilities in zip(clean[key], clean[original]):
+            for concentration, probabilities in zip(clean[key], clean[original], strict=False):
                 with np.errstate(over="ignore"):
                     mass = concentration.sum(axis=0)
                 if np.any(concentration < 0) or np.any(mass <= 0) or not np.all(np.isfinite(mass)):

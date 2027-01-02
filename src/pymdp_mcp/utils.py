@@ -110,7 +110,7 @@ class PyMDPInterface:
         if not isinstance(observation, (list, tuple)) or len(observation) != agent.num_modalities:
             raise ValueError("observation must contain exactly one index per modality")
         result = []
-        for value, count in zip(observation, agent.num_obs):
+        for value, count in zip(observation, agent.num_obs, strict=False):
             index = integer(value, "observation", 0, count - 1)
             vector = np.zeros((1, count))
             vector[0, index] = 1
@@ -175,7 +175,7 @@ class PyMDPInterface:
         if len(B_dims) == 1:
             compatible = all(d[1] == B_dims[0][0] for d in A_dims)
         else:
-            compatible = len(A_dims) == len(B_dims) and all(a[1] == b[0] for a, b in zip(A_dims, B_dims))
+            compatible = len(A_dims) == len(B_dims) and all(a[1] == b[0] for a, b in zip(A_dims, B_dims, strict=False))
         if not compatible:
             raise ValueError("factory modality/state dimensions disagree")
         total += sum(d[0] for d in A_dims) + sum(d[0] for d in B_dims)
@@ -243,14 +243,14 @@ class PyMDPInterface:
     def _factor_likelihoods(self, agent_id, observation):
         model = self.models[agent_id]
         log_likelihoods = [np.zeros(len(d)) for d in model["D"]]
-        for A, dependency, outcome in zip(model["A"], model["A_dependencies"], observation):
+        for A, dependency, outcome in zip(model["A"], model["A_dependencies"], observation, strict=False):
             log_likelihoods[dependency[0]] += self._log_prob(np.asarray(A)[outcome])
         return log_likelihoods
 
     def _measure_vfe(self, agent_id, observation, posterior, prior):
         log_likelihoods = self._factor_likelihoods(agent_id, observation)
         energy = entropy = divergence = accuracy = 0.0
-        for q, p, ll in zip(posterior, prior, log_likelihoods):
+        for q, p, ll in zip(posterior, prior, log_likelihoods, strict=False):
             q, p = np.asarray(q), np.asarray(p)
             mask = q > 0
             lp = self._log_prob(p)
@@ -278,13 +278,13 @@ class PyMDPInterface:
             raise ValueError("save_intermediate_results must be boolean")
         vectors = self._onehot_observations(agent, observation)
         prior = [self._unwrap(p) for p in self.priors[agent_id]]
-        for p, ll in zip(prior, self._factor_likelihoods(agent_id, observation)):
+        for p, ll in zip(prior, self._factor_likelihoods(agent_id, observation), strict=False):
             if not np.any(np.isfinite(self._log_prob(p) + ll)):
                 raise ValueError("observation has zero evidence under the predictive prior")
         start = time.perf_counter()
         qs = agent.infer_states(vectors, self.priors[agent_id])
         posterior = [self._unwrap(q) for q in qs]
-        for q, count in zip(posterior, agent.num_states):
+        for q, count in zip(posterior, agent.num_states, strict=False):
             q = np.asarray(q)
             if q.shape != (count,) or not np.all(np.isfinite(q)):
                 raise ValueError("PyMDP returned malformed posterior beliefs")
