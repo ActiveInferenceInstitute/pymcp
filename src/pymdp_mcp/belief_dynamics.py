@@ -18,7 +18,7 @@ def belief_arrays(beliefs):
     for sample in beliefs:
         if len(sample) != len(sizes):
             raise ValueError("belief factor count changes across timesteps")
-        for q, size in zip(sample, sizes):
+        for q, size in zip(sample, sizes, strict=False):
             values = np.asarray(q, dtype=float)
             if values.shape != (size,) or not np.all(np.isfinite(values)):
                 raise ValueError("malformed belief history")
@@ -43,7 +43,7 @@ def create_belief_dynamics_visualization(history, output_file,
     if type(show_state_labels) is not bool:
         raise ValueError("show_state_labels must be boolean")
     if custom_state_labels is not None:
-        if len(custom_state_labels) != len(sizes) or any(len(labels) != n for labels, n in zip(custom_state_labels, sizes)):
+        if len(custom_state_labels) != len(sizes) or any(len(labels) != n for labels, n in zip(custom_state_labels, sizes, strict=False)):
             raise ValueError("custom labels must identify every factor/state exactly")
     authority = policy or OutputPolicy()
     target = authority.path(output_file)
